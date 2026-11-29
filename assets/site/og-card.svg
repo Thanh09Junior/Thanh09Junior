@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title">
+  <title id="og-title">V.T.Thanh Assistant — Gemini on Google Antigravity</title>
+  <rect width="1200" height="630" fill="#1C1E13"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#AC9A6D" stroke-width="1.25" opacity="0.28"/>
+  <g stroke="#AC9A6D" stroke-width="1" opacity="0.08">
+    <line x1="120" y1="28" x2="120" y2="602"/><line x1="240" y1="28" x2="240" y2="602"/>
+    <line x1="360" y1="28" x2="360" y2="602"/><line x1="480" y1="28" x2="480" y2="602"/>
+    <line x1="600" y1="28" x2="600" y2="602"/><line x1="720" y1="28" x2="720" y2="602"/>
+    <line x1="840" y1="28" x2="840" y2="602"/><line x1="960" y1="28" x2="960" y2="602"/>
+    <line x1="1080" y1="28" x2="1080" y2="602"/>
+    <line x1="28" y1="140" x2="1172" y2="140"/><line x1="28" y1="260" x2="1172" y2="260"/>
+    <line x1="28" y1="380" x2="1172" y2="380"/><line x1="28" y1="500" x2="1172" y2="500"/>
+  </g>
+  <g fill="none" stroke="#AC9A6D" stroke-width="1.5" opacity="0.14">
+    <path d="M 28 520 C 260 450, 520 540, 820 490 S 1060 460, 1172 510"/>
+    <path d="M 28 110 C 300 160, 620 70, 920 120 S 1090 95, 1172 115"/>
+  </g>
+  <g transform="translate(175,315)">
+    <circle cx="0" cy="0" r="96" fill="#1C1E13" stroke="#AC9A6D" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#AC9A6D" stroke-width="1.25" opacity="0.45"/>
+    <text x="0" y="-4" text-anchor="middle" dominant-baseline="middle"
+          font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2.5" fill="#EDE7D3">V.T.T.A</text>
+    <text x="0" y="38" text-anchor="middle"
+          font-family="monospace" font-size="15" font-weight="700" letter-spacing="4" fill="#C8CFA0">001</text>
+  </g>
+  <line x1="320" y1="110" x2="320" y2="520" stroke="#AC9A6D" stroke-width="1" opacity="0.28"/>
+  <text x="372" y="250" font-family="Georgia, serif" font-size="68" font-weight="700" letter-spacing="-1" fill="#EDE7D3">V.T.Thanh Assistant</text>
+  <line x1="372" y1="282" x2="1120" y2="282" stroke="#AC9A6D" stroke-width="1.75"/>
+  <text x="372" y="330" font-family="Georgia, serif" font-size="27" fill="#C8CFA0">Personal AI Engineering Supervisor — Gemini on Google Antigravity</text>
+  <text x="372" y="425" font-family="monospace" font-size="18" font-weight="700" letter-spacing="1.5" fill="#EDE7D3">SPEC-FIRST · AUTONOMOUS / HITL · EVIDENCE OVER ASSERTION</text>
+  <text x="372" y="472" font-family="monospace" font-size="15" letter-spacing="1.5" fill="#AC9A6D">BUILT FOR JUNIORTHANHBQ · HO CHI MINH CITY · APACHE-2.0</text>
+</svg>

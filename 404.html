@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page Not Found | V.T.Thanh Assistant</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4F1E4">
+  <script>
+    (function () {
+      if (location.pathname.indexOf("/Thanh09Junior/") === 0) {
+        var b = document.createElement("base");
+        b.href = "/Thanh09Junior/";
+        document.head.appendChild(b);
+      }
+      document.documentElement.classList.add("js-ready");
+      try {
+        var t = localStorage.getItem("vtta-theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/site/favicon.svg">
+  <link rel="stylesheet" href="assets/site/styles.css">
+  <script src="assets/site/app.js" defer></script>
+</head>
+<body>
+  <main class="site-shell error-shell">
+    <section class="hero-frame" aria-labelledby="error-heading">
+      <h1 id="error-heading">404 — Entry not recorded</h1>
+      <p class="lead">
+        The requested path does not exist in Field Notebook 001. Check the address or return to the main index.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./">Return to main ledger</a>
+        <a class="btn" href="https://github.com/Thanh09Junior/Thanh09Junior">View repository</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

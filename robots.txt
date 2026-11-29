@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanh09junior.github.io/Thanh09Junior/sitemap.xml

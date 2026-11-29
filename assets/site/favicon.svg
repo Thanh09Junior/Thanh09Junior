@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="V.T.T.A 001 monogram">
+  <rect width="64" height="64" rx="12" fill="#1C1E13"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#AC9A6D" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="32" y="31" text-anchor="middle" dominant-baseline="middle"
+        font-family="Georgia, serif" font-size="14" font-weight="700"
+        letter-spacing="1" fill="#EDE7D3">V.T</text>
+  <text x="32" y="45" text-anchor="middle"
+        font-family="monospace" font-size="8" font-weight="700"
+        letter-spacing="1.5" fill="#C8CFA0">001</text>
+</svg>
