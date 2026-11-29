@@ -1,70 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img">
-  <title>V.T.Thanh Assistant — field notebook header, dark</title>
-  <!-- soil canvas -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="banner-dark-title">
+  <title id="banner-dark-title">V.T.Thanh Assistant — Gemini on Google Antigravity, Field Notebook 001 (Dark)</title>
+  <!-- Soil canvas -->
   <rect x="0" y="0" width="1280" height="320" fill="#1C1E13"/>
-  <!-- survey grid, sand at 8% -->
-  <g stroke="#AC9A6D" stroke-width="1" opacity="0.08">
-    <line x1="40" y1="0" x2="40" y2="320"/><line x1="80" y1="0" x2="80" y2="320"/>
-    <line x1="120" y1="0" x2="120" y2="320"/><line x1="160" y1="0" x2="160" y2="320"/>
-    <line x1="200" y1="0" x2="200" y2="320"/><line x1="240" y1="0" x2="240" y2="320"/>
-    <line x1="280" y1="0" x2="280" y2="320"/><line x1="320" y1="0" x2="320" y2="320"/>
-    <line x1="360" y1="0" x2="360" y2="320"/><line x1="400" y1="0" x2="400" y2="320"/>
-    <line x1="440" y1="0" x2="440" y2="320"/><line x1="480" y1="0" x2="480" y2="320"/>
-    <line x1="520" y1="0" x2="520" y2="320"/><line x1="560" y1="0" x2="560" y2="320"/>
-    <line x1="600" y1="0" x2="600" y2="320"/><line x1="640" y1="0" x2="640" y2="320"/>
-    <line x1="680" y1="0" x2="680" y2="320"/><line x1="720" y1="0" x2="720" y2="320"/>
-    <line x1="760" y1="0" x2="760" y2="320"/><line x1="800" y1="0" x2="800" y2="320"/>
-    <line x1="840" y1="0" x2="840" y2="320"/><line x1="880" y1="0" x2="880" y2="320"/>
-    <line x1="920" y1="0" x2="920" y2="320"/><line x1="960" y1="0" x2="960" y2="320"/>
-    <line x1="1000" y1="0" x2="1000" y2="320"/><line x1="1040" y1="0" x2="1040" y2="320"/>
-    <line x1="1080" y1="0" x2="1080" y2="320"/><line x1="1120" y1="0" x2="1120" y2="320"/>
-    <line x1="1160" y1="0" x2="1160" y2="320"/><line x1="1200" y1="0" x2="1200" y2="320"/>
-    <line x1="1240" y1="0" x2="1240" y2="320"/>
-    <line x1="0" y1="40" x2="1280" y2="40"/><line x1="0" y1="80" x2="1280" y2="80"/>
-    <line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="160" x2="1280" y2="160"/>
-    <line x1="0" y1="200" x2="1280" y2="200"/><line x1="0" y1="240" x2="1280" y2="240"/>
-    <line x1="0" y1="280" x2="1280" y2="280"/>
+  <!-- Outer frame hairline -->
+  <rect x="16" y="16" width="1248" height="288" fill="none" stroke="#AC9A6D" stroke-width="1" opacity="0.24"/>
+
+  <!-- Survey grid (40px pitch, sand at 7%) -->
+  <g stroke="#AC9A6D" stroke-width="1" opacity="0.07">
+    <line x1="80" y1="16" x2="80" y2="304"/><line x1="160" y1="16" x2="160" y2="304"/>
+    <line x1="240" y1="16" x2="240" y2="304"/><line x1="320" y1="16" x2="320" y2="304"/>
+    <line x1="400" y1="16" x2="400" y2="304"/><line x1="480" y1="16" x2="480" y2="304"/>
+    <line x1="560" y1="16" x2="560" y2="304"/><line x1="640" y1="16" x2="640" y2="304"/>
+    <line x1="720" y1="16" x2="720" y2="304"/><line x1="800" y1="16" x2="800" y2="304"/>
+    <line x1="880" y1="16" x2="880" y2="304"/><line x1="960" y1="16" x2="960" y2="304"/>
+    <line x1="1040" y1="16" x2="1040" y2="304"/><line x1="1120" y1="16" x2="1120" y2="304"/>
+    <line x1="1200" y1="16" x2="1200" y2="304"/>
+    <line x1="16" y1="80" x2="1264" y2="80"/><line x1="16" y1="160" x2="1264" y2="160"/>
+    <line x1="16" y1="240" x2="1264" y2="240"/>
   </g>
-  <!-- topographic contours, sand 12% -->
-  <g fill="none" stroke="#AC9A6D" stroke-width="1.5" opacity="0.12">
-    <path d="M -40 300 C 180 250, 420 310, 660 270 S 1120 240, 1340 290"/>
-    <path d="M -40 40 C 260 90, 560 20, 900 70 S 1200 40, 1340 60"/>
-    <path d="M -40 140 C 300 120, 620 180, 980 150 S 1240 130, 1340 150"/>
+
+  <!-- Topographic contours (sand at 11%) -->
+  <g fill="none" stroke="#AC9A6D" stroke-width="1.25" opacity="0.11">
+    <path d="M 16 278 C 220 236, 460 292, 720 256 S 1090 228, 1264 268"/>
+    <path d="M 16 58 C 280 96, 540 34, 860 72 S 1140 44, 1264 62"/>
   </g>
-  <!-- left third: monogram seal, scaled -->
-  <g transform="translate(160,150) scale(0.75)">
-    <g transform="translate(-100,-100)">
-      <circle cx="100" cy="100" r="88" fill="none" stroke="#AC9A6D" stroke-width="2"
-              stroke-dasharray="6 5" opacity="0.9"/>
-      <circle cx="100" cy="100" r="72" fill="none" stroke="#AC9A6D" stroke-width="1.5" opacity="0.45"/>
-      <line x1="100" y1="6" x2="100" y2="18" stroke="#AC9A6D" stroke-width="2"/>
-      <line x1="182" y1="100" x2="194" y2="100" stroke="#AC9A6D" stroke-width="2"/>
-      <line x1="100" y1="182" x2="100" y2="194" stroke="#AC9A6D" stroke-width="2"/>
-      <line x1="6" y1="100" x2="18" y2="100" stroke="#AC9A6D" stroke-width="2"/>
-      <text x="100" y="102" text-anchor="middle" dominant-baseline="middle"
-            font-family="Georgia, 'Times New Roman', serif" font-size="30"
-            letter-spacing="3" fill="#C8CFA0">V.T.T.A</text>
-      <text x="100" y="138" text-anchor="middle"
-            font-family="'Courier New', Courier, monospace" font-size="13"
-            letter-spacing="4" fill="#C8CFA0">001</text>
-    </g>
+
+  <!-- Corner registration marks -->
+  <g stroke="#AC9A6D" stroke-width="1.5" opacity="0.45">
+    <path d="M 16 32 L 16 16 L 32 16" fill="none"/>
+    <path d="M 1248 16 L 1264 16 L 1264 32" fill="none"/>
+    <path d="M 16 288 L 16 304 L 32 304" fill="none"/>
+    <path d="M 1248 304 L 1264 304 L 1264 288" fill="none"/>
   </g>
-  <!-- right two-thirds: text block, left edge x=400 -->
-  <!-- label row -->
-  <text x="400" y="78" font-family="'Courier New', Courier, monospace" font-size="17"
-        letter-spacing="5" fill="#C8CFA0">FIELD NOTEBOOK · 001</text>
-  <text x="1240" y="78" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="17"
-        letter-spacing="5" fill="#C8CFA0">EST. 2023 · SAIGON</text>
-  <!-- title -->
-  <text x="400" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="62"
-        fill="#EDE7D3">V.T.Thanh Assistant</text>
-  <!-- sand rule -->
-  <rect x="400" y="190" width="620" height="2" fill="#AC9A6D"/>
-  <!-- subtitle -->
-  <text x="400" y="226" font-family="Georgia, 'Times New Roman', serif" font-size="22"
-        fill="#C8CFA0">Supervisor &amp; orchestrator agent — on the OpenHands platform</text>
-  <!-- status tag pill -->
-  <rect x="400" y="256" width="130" height="30" rx="15" fill="#1C1E13" stroke="#AC9A6D" stroke-width="1.5"/>
-  <text x="465" y="276" text-anchor="middle" font-family="'Courier New', Courier, monospace"
-        font-size="14" letter-spacing="2" fill="#C8CFA0">[ ACTIVE ]</text>
+
+  <!-- Left zone: Precision survey monogram seal -->
+  <g transform="translate(184,160)">
+    <circle cx="0" cy="0" r="84" fill="#1C1E13" fill-opacity="0.72" stroke="#AC9A6D" stroke-width="1.75" stroke-dasharray="6 5"/>
+    <circle cx="0" cy="0" r="68" fill="none" stroke="#AC9A6D" stroke-width="1.25" opacity="0.45"/>
+    <line x1="0" y1="-92" x2="0" y2="-78" stroke="#AC9A6D" stroke-width="1.75"/>
+    <line x1="78" y1="0" x2="92" y2="0" stroke="#AC9A6D" stroke-width="1.75"/>
+    <line x1="0" y1="78" x2="0" y2="92" stroke="#AC9A6D" stroke-width="1.75"/>
+    <line x1="-92" y1="0" x2="-78" y2="0" stroke="#AC9A6D" stroke-width="1.75"/>
+    <text x="0" y="-2" text-anchor="middle" dominant-baseline="middle"
+          font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700"
+          letter-spacing="2.5" fill="#EDE7D3">V.T.T.A</text>
+    <line x1="-28" y1="18" x2="28" y2="18" stroke="#AC9A6D" stroke-width="1" opacity="0.5"/>
+    <text x="0" y="34" text-anchor="middle"
+          font-family="'Courier New', Courier, monospace" font-size="13" font-weight="700"
+          letter-spacing="3.5" fill="#C8CFA0">001</text>
+  </g>
+
+  <!-- Vertical divider between seal and typography -->
+  <line x1="336" y1="56" x2="336" y2="264" stroke="#AC9A6D" stroke-width="1" opacity="0.25"/>
+
+  <!-- Right zone: Typography (heading leads directly; no kicker/eyebrow above) -->
+  <text x="380" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700"
+        letter-spacing="-0.8" fill="#EDE7D3">V.T.Thanh Assistant</text>
+
+  <!-- Precision hairline rule with end ticks -->
+  <line x1="380" y1="150" x2="1216" y2="150" stroke="#AC9A6D" stroke-width="1.5"/>
+  <line x1="380" y1="145" x2="380" y2="155" stroke="#AC9A6D" stroke-width="1.5"/>
+  <line x1="1216" y1="145" x2="1216" y2="155" stroke="#AC9A6D" stroke-width="1.5"/>
+
+  <!-- Subtitle -->
+  <text x="380" y="186" font-family="Georgia, 'Times New Roman', serif" font-size="22"
+        fill="#C8CFA0">Personal AI Engineering Supervisor — Gemini on Google Antigravity</text>
+
+  <!-- Grounded specimen metadata ledger below (data row, not a decorative pill) -->
+  <g font-family="'Courier New', Courier, monospace">
+    <text x="380" y="232" font-size="11" letter-spacing="2" fill="#AC9A6D">DESIGNATION</text>
+    <text x="380" y="252" font-size="14" font-weight="700" letter-spacing="1.5" fill="#EDE7D3">V.T.T.A · 001</text>
+
+    <line x1="556" y1="220" x2="556" y2="256" stroke="#AC9A6D" stroke-width="1" opacity="0.28"/>
+
+    <text x="580" y="232" font-size="11" letter-spacing="2" fill="#AC9A6D">STATION</text>
+    <text x="580" y="252" font-size="14" font-weight="700" letter-spacing="1.5" fill="#EDE7D3">HO CHI MINH CITY</text>
+
+    <line x1="784" y1="220" x2="784" y2="256" stroke="#AC9A6D" stroke-width="1" opacity="0.28"/>
+
+    <text x="808" y="232" font-size="11" letter-spacing="2" fill="#AC9A6D">METHOD</text>
+    <text x="808" y="252" font-size="14" font-weight="700" letter-spacing="1.5" fill="#EDE7D3">SPEC-FIRST · AUTONOMOUS / HITL</text>
+
+    <!-- Status indicator -->
+    <circle cx="1142" cy="246" r="4.5" fill="#C8CFA0"/>
+    <text x="1156" y="251" font-size="13" font-weight="700" letter-spacing="2" fill="#C8CFA0">ACTIVE</text>
+  </g>
 </svg>
