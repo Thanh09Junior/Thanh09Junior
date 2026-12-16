@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export interface RevealProps {
@@ -107,15 +107,126 @@ export function HairlineRule({ className = "" }: { className?: string }) {
   );
 }
 
+const ROUTE_LABELS: Record<string, string> = {
+  "/": "Home",
+  "/work": "Work",
+  "/architecture": "Architecture",
+  "/about": "About",
+  "/play": "Play",
+  "/privacy": "Privacy",
+};
+
+const EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
+
+function labelFor(path: string) {
+  return ROUTE_LABELS[path] ?? "Asto";
+}
+
+/**
+ * Curtain-wipe route transition: a surface panel rises over the page,
+ * the route swaps beneath it, then the panel lifts away while the new
+ * page settles in. Falls back to instant navigation for reduced motion.
+ */
 export function PageTransitionShell({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const curtainRef = useRef<HTMLDivElement | null>(null);
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const pendingRef = useRef<string | null>(null);
+  const busyRef = useRef(false);
+  const [label, setLabel] = useState("");
+
+  // Reveal phase once the new route has rendered.
+  useEffect(() => {
+    const curtain = curtainRef.current;
+    const page = pageRef.current;
+    if (!curtain || !pendingRef.current) return;
+    pendingRef.current = null;
+    if (!window.location.hash) window.scrollTo(0, 0);
+    page?.animate(
+      [
+        { opacity: 0, transform: "translateY(36px) scale(0.985)" },
+        { opacity: 1, transform: "translateY(0) scale(1)" },
+      ],
+      { duration: 700, delay: 150, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
+    );
+    const out = curtain.animate(
+      [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }],
+      { duration: 650, easing: EASE, fill: "forwards" }
+    );
+    out.onfinish = () => {
+      curtain.style.visibility = "hidden";
+      busyRef.current = false;
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const anchor = (event.target as Element | null)?.closest?.("a");
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.target || anchor.hasAttribute("download")) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      const norm = (s: string) => s.replace(/\/+$/, "") || "/";
+      if (norm(url.pathname) === norm(window.location.pathname)) return;
+      const curtain = curtainRef.current;
+      if (!curtain) return;
+      event.preventDefault();
+      if (busyRef.current) return;
+      busyRef.current = true;
+      pendingRef.current = url.pathname;
+      setLabel(labelFor(url.pathname));
+      curtain.style.visibility = "visible";
+      const cover = curtain.animate(
+        [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+        { duration: 550, easing: EASE, fill: "forwards" }
+      );
+      cover.onfinish = () => router.push(url.pathname + url.search + url.hash);
+      // Safety net: never leave the curtain stuck.
+      window.setTimeout(() => {
+        if (busyRef.current && pendingRef.current === url.pathname) {
+          pendingRef.current = null;
+          curtain.style.visibility = "hidden";
+          busyRef.current = false;
+        }
+      }, 6000);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [router]);
+
   return (
-    <div key={pathname} className="page-enter relative z-10 flex flex-1 flex-col">
-      {children}
-    </div>
+    <>
+      <div ref={pageRef} className="relative z-10 flex flex-1 flex-col">
+        {children}
+      </div>
+      <div
+        ref={curtainRef}
+        aria-hidden="true"
+        style={{ visibility: "hidden", clipPath: "inset(100% 0 0 0)" }}
+        className="pointer-events-none fixed inset-0 z-[70] flex items-end justify-between bg-surface p-6 sm:p-12"
+      >
+        <span className="font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
+          Asto · VTTA-01
+        </span>
+        <span className="font-sans text-5xl font-semibold tracking-tight text-ink-primary sm:text-8xl">
+          {label}
+        </span>
+      </div>
+    </>
   );
 }

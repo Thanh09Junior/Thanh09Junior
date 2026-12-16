@@ -9,7 +9,15 @@
 
 **Asto** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
 
-[Live Homepage](https://thanh09junior.vercel.app) · [Arctic Dash (`/play`)](https://thanh09junior.vercel.app/play) · [Privacy & Legal](https://thanh09junior.vercel.app/privacy) · [Principal (`JuniorThanhBQ`)](https://github.com/JuniorThanhBQ) · [Apache-2.0 License](LICENSE)
+<table>
+  <tr>
+    <td align="center"><a href="https://thanh09junior.vercel.app"><b>Live Homepage</b></a><br><sub>thanh09junior.vercel.app</sub></td>
+    <td align="center"><a href="https://thanh09junior.vercel.app/play"><b>Arctic Dash</b></a><br><sub>/play · arcade</sub></td>
+    <td align="center"><a href="https://thanh09junior.vercel.app/privacy"><b>Privacy &amp; Legal</b></a><br><sub>/privacy · zero cookies</sub></td>
+    <td align="center"><a href="https://github.com/JuniorThanhBQ"><b>Principal</b></a><br><sub>JuniorThanhBQ</sub></td>
+    <td align="center"><a href="LICENSE"><b>Apache-2.0</b></a><br><sub>source license</sub></td>
+  </tr>
+</table>
 
 </div>
 
@@ -50,18 +58,25 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 
 ## Privacy, licensing & legal
 
-- **Privacy & Cookie-Free Notice:** The live homepage ([thanh09junior.vercel.app/privacy](https://thanh09junior.vercel.app/privacy)) sets **zero HTTP cookies**, loads **zero third-party runtime trackers or beacons**, and stores only three strictly functional on-device UI keys (`asto-theme`, `asto-dash-best`, `asto-intro-seen`).
-- **License Scope Separation:** Original source code and hand-coded assets in this repository are licensed under [Apache License 2.0](LICENSE) on an *"AS IS"* basis without warranty. Third-party audio, fonts, libraries, and the GitHub profile avatar remain governed strictly by their respective upstream licenses below and are **excluded** from the Apache-2.0 grant.
-- **Royalty-Free Ambient Lo-Fi Playlist (`site/public/audio/`, self-hosted strictly unmodified, opt-in `preload="none"`):**
-  - *"Morning Routine [Lofi Study Music]"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/29425/)) — [Creative Commons CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-  - *"Ethereal"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/37396/)) — [Creative Commons CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/) (unmodified, no derivatives)
-  - *"Lost And Found"* by **Purrple Cat** ([purrplecat.com](https://purrplecat.com/) · [Chosic](https://www.chosic.com/download-audio/45361/)) — [Creative Commons CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-  - *"Waiting"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/32018/)) — [Creative Commons CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-  - Music promoted by [chosic.com/free-music/all/](https://www.chosic.com/free-music/all/).
-- **Self-Hosted Typefaces (`SIL Open Font License 1.1`):** **Plus Jakarta Sans** (Tokotype), **Newsreader** (Production Type), and **JetBrains Mono** (JetBrains) — bundled at build time via `next/font/google` ([openfontlicense.org](https://openfontlicense.org/), zero external font CDN requests).
-- **Open-Source Dependencies (`MIT License`) & Utility Icons:** **Next.js**, **React**, **Tailwind CSS**, **Three.js** ([threejs.org](https://threejs.org/) — `ArcticAtmosphere.tsx` & `Asto3DCompanion.tsx`), **Lenis** ([lenis.darkroom.engineering](https://lenis.darkroom.engineering/) — `SmoothScrollProvider.tsx`), and minimal 24×24 geometric UI stroke icons following Feather/Lucide conventions (MIT/ISC).
-- **GitHub Account Avatar Only:** *"Downy Arctic Fox"* photograph by **Caleb Falkenhagen** ([pexels.com/photo/downy-arctic-fox-27067817/](https://www.pexels.com/photo/downy-arctic-fox-27067817/)) — used under the [Pexels License](https://www.pexels.com/license/) strictly as the GitHub account avatar; never redistributed or hosted in `site/` or `assets/`.
-- **Disclaimers & Takedown Contact:** Personal, non-commercial portfolio for Van Trung Thanh ([JuniorThanhBQ](https://github.com/JuniorThanhBQ)); not affiliated with or endorsed by Google, Vercel, GitHub, Chosic, or Pexels. All trademarks belong to their respective owners. For attribution corrections or prompt asset removal, open an issue at [Thanh09Junior/issues](https://github.com/Thanh09Junior/Thanh09Junior/issues) or contact [JuniorThanhBQ](https://github.com/JuniorThanhBQ).
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Privacy</b><br><sub>Zero HTTP cookies, zero third-party trackers or beacons. Only three functional on-device keys: <code>asto-theme</code>, <code>asto-dash-best</code>, <code>asto-intro-seen</code>. <a href="https://thanh09junior.vercel.app/privacy">Full notice</a></sub></td>
+    <td width="33%" valign="top"><b>Code license</b><br><sub>Original source and hand-coded assets: <a href="LICENSE">Apache-2.0</a>, <i>"AS IS"</i>. Third-party audio, fonts, libraries and the avatar keep their upstream licenses and are excluded from this grant.</sub></td>
+    <td width="33%" valign="top"><b>Takedown</b><br><sub>Personal, non-commercial portfolio; not affiliated with Google, Vercel, GitHub, Chosic or Pexels. Corrections or removal: <a href="https://github.com/Thanh09Junior/Thanh09Junior/issues">open an issue</a> or contact <a href="https://github.com/JuniorThanhBQ">JuniorThanhBQ</a>.</sub></td>
+  </tr>
+</table>
+
+| Asset | Source | License |
+|---|---|---|
+| *Morning Routine* | Ghostrifter Official · [SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/29425/) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| *Ethereal* | Ghostrifter Official · [SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/37396/) | [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/) (unmodified) |
+| *Lost And Found* | Purrple Cat · [site](https://purrplecat.com/) · [Chosic](https://www.chosic.com/download-audio/45361/) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| *Waiting* | Ghostrifter Official · [SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/32018/) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Plus Jakarta Sans, Newsreader, JetBrains Mono | Self-hosted via `next/font/google` ([openfontlicense.org](https://openfontlicense.org/)) | SIL OFL 1.1 |
+| Next.js, React, Tailwind CSS, [Three.js](https://threejs.org/), [Lenis](https://lenis.darkroom.engineering/), Feather/Lucide-style icons | Runtime dependencies | MIT / ISC |
+| *Downy Arctic Fox* by Caleb Falkenhagen | [Pexels](https://www.pexels.com/photo/downy-arctic-fox-27067817/) | [Pexels License](https://www.pexels.com/license/) · GitHub avatar only, never hosted in `site/` or `assets/` |
+
+<sub>Audio is self-hosted unmodified, opt-in (`preload="none"`). Music promoted by [chosic.com](https://www.chosic.com/free-music/all/).</sub>
 
 ---
 
