@@ -13,6 +13,15 @@ updates:
     labels:
       - "dependencies"
       - "site"
+    ignore:
+      # TypeScript 7.0 breaks typescript-eslint bundled in eslint-config-next@16.5.2
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+      # Stay aligned with Node 24 LTS on Vercel & CI
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
     groups:
       production-minor-and-patch:
         dependency-type: "production"
@@ -39,7 +48,6 @@ updates:
       - "dependencies"
       - "github-actions"
     groups:
-      actions-minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      all-github-actions:
+        patterns:
+          - "*"
