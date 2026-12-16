@@ -309,10 +309,10 @@ export function LofiSoundPanel() {
           aria-pressed={playing}
           aria-label={
             playing
-              ? "Pause Arctic Lo-Fi background soundtrack"
-              : "Play copyright-free Arctic Lo-Fi background soundtrack"
+              ? "Lo-Fi On — pause Arctic Lo-Fi background soundtrack"
+              : "Sound Off — play Arctic Lo-Fi background soundtrack"
           }
-          className="btn-tactile inline-flex min-h-9 items-center gap-2.5 rounded-full px-3.5 text-xs font-semibold tracking-tight text-ink-primary hover:bg-surface/80 cursor-pointer"
+          className="btn-tactile inline-flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-xs font-semibold tracking-tight text-ink-primary hover:bg-surface/80 cursor-pointer"
         >
           {/* Awwwards-inspired 4-bar equalizer */}
           <span
@@ -350,7 +350,7 @@ export function LofiSoundPanel() {
           </span>
 
           <span className="font-mono text-[11px] uppercase">
-            {playing ? "Lo-Fi · On" : "Sound · Off"}
+            {playing ? "Lo-Fi On" : "Sound Off"}
           </span>
         </button>
 
@@ -359,7 +359,7 @@ export function LofiSoundPanel() {
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
           aria-label={expanded ? "Hide volume control" : "Adjust Lo-Fi volume"}
-          className="btn-tactile inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-secondary hover:bg-surface/80 hover:text-ink-primary cursor-pointer"
+          className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-surface/80 hover:text-ink-primary cursor-pointer"
         >
           <svg
             width="15"
