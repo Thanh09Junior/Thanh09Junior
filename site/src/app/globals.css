@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  /* Arctic Snow — Light Mode (WCAG 2.1 AA/AAA verified in docs/design/03-design-system.md) */
+  --bg-canvas: #f6f8fb;
+  --bg-surface: #ebf0f6;
+  --bg-elevated: #ffffff;
+  --ink-primary: #14191f;
+  --ink-secondary: #43505e;
+  --ink-muted: #52606f;
+  --accent-primary: #8f4f0a;
+  --accent-on-primary: #ffffff;
+  --accent-link: #1d4f8a;
+  --border-hairline: #d4dde7;
+  --border-strong: #7a8a9e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: #0b0f14;
+    --bg-surface: #121821;
+    --bg-elevated: #18202c;
+    --ink-primary: #f1f5f9;
+    --ink-secondary: #9aa8b8;
+    --ink-muted: #8393a5;
+    --accent-primary: #e5a952;
+    --accent-on-primary: #0b0f14;
+    --accent-link: #7ab8f5;
+    --border-hairline: #1e2836;
+    --border-strong: #54667b;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  /* Polar Night — Dark Mode */
+  --bg-canvas: #0b0f14;
+  --bg-surface: #121821;
+  --bg-elevated: #18202c;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #9aa8b8;
+  --ink-muted: #8393a5;
+  --accent-primary: #e5a952;
+  --accent-on-primary: #0b0f14;
+  --accent-link: #7ab8f5;
+  --border-hairline: #1e2836;
+  --border-strong: #54667b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-on: var(--accent-on-primary);
+  --color-link: var(--accent-link);
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-link);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
