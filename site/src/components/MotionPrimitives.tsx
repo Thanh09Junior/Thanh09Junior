@@ -138,7 +138,20 @@ export function PageTransitionShell({
   const pageRef = useRef<HTMLDivElement | null>(null);
   const pendingRef = useRef<string | null>(null);
   const busyRef = useRef(false);
+  const animRef = useRef<Animation | null>(null);
+  const timerRef = useRef<number | null>(null);
   const [label, setLabel] = useState("");
+
+  const reset = () => {
+    animRef.current?.cancel();
+    animRef.current = null;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    pendingRef.current = null;
+    busyRef.current = false;
+    const curtain = curtainRef.current;
+    if (curtain) curtain.style.visibility = "hidden";
+  };
 
   // Reveal phase once the new route has rendered.
   useEffect(() => {
@@ -146,22 +159,22 @@ export function PageTransitionShell({
     const page = pageRef.current;
     if (!curtain || !pendingRef.current) return;
     pendingRef.current = null;
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
     if (!window.location.hash) window.scrollTo(0, 0);
     page?.animate(
       [
-        { opacity: 0, transform: "translateY(36px) scale(0.985)" },
+        { opacity: 0, transform: "translateY(24px) scale(0.99)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },
       ],
-      { duration: 700, delay: 150, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
+      { duration: 520, delay: 80, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
     );
     const out = curtain.animate(
       [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }],
-      { duration: 650, easing: EASE, fill: "forwards" }
+      { duration: 460, easing: EASE, fill: "forwards" }
     );
-    out.onfinish = () => {
-      curtain.style.visibility = "hidden";
-      busyRef.current = false;
-    };
+    animRef.current = out;
+    out.onfinish = () => reset();
   }, [pathname]);
 
   useEffect(() => {
@@ -186,6 +199,7 @@ export function PageTransitionShell({
       const curtain = curtainRef.current;
       if (!curtain) return;
       event.preventDefault();
+      event.stopPropagation();
       if (busyRef.current) return;
       busyRef.current = true;
       pendingRef.current = url.pathname;
@@ -193,20 +207,24 @@ export function PageTransitionShell({
       curtain.style.visibility = "visible";
       const cover = curtain.animate(
         [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-        { duration: 550, easing: EASE, fill: "forwards" }
+        { duration: 360, easing: EASE, fill: "forwards" }
       );
+      animRef.current = cover;
       cover.onfinish = () => router.push(url.pathname + url.search + url.hash);
       // Safety net: never leave the curtain stuck.
-      window.setTimeout(() => {
-        if (busyRef.current && pendingRef.current === url.pathname) {
-          pendingRef.current = null;
-          curtain.style.visibility = "hidden";
-          busyRef.current = false;
-        }
+      timerRef.current = window.setTimeout(() => {
+        if (busyRef.current && pendingRef.current) reset();
       }, 6000);
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    const onPopState = () => reset();
+    // Capture phase so we run before Next.js <Link> handlers.
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("popstate", onPopState);
+      reset();
+    };
   }, [router]);
 
   return (
@@ -218,7 +236,7 @@ export function PageTransitionShell({
         ref={curtainRef}
         aria-hidden="true"
         style={{ visibility: "hidden", clipPath: "inset(100% 0 0 0)" }}
-        className="pointer-events-none fixed inset-0 z-[70] flex items-end justify-between bg-surface p-6 sm:p-12"
+        className="pointer-events-none fixed inset-0 z-[70] flex items-end justify-between border-t border-hairline bg-surface p-6 sm:p-12"
       >
         <span className="font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
           Asto · VTTA-01

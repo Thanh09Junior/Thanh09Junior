@@ -66,6 +66,9 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
   </tr>
 </table>
 
+<details>
+<summary><b>Third-party attribution &amp; license ledger</b> (audio, fonts, libraries, avatar)</summary>
+
 | Asset | Source | License |
 |---|---|---|
 | *Morning Routine* | Ghostrifter Official · [SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/29425/) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
@@ -77,6 +80,8 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 | *Downy Arctic Fox* by Caleb Falkenhagen | [Pexels](https://www.pexels.com/photo/downy-arctic-fox-27067817/) | [Pexels License](https://www.pexels.com/license/) · GitHub avatar only, never hosted in `site/` or `assets/` |
 
 <sub>Audio is self-hosted unmodified, opt-in (`preload="none"`). Music promoted by [chosic.com](https://www.chosic.com/free-music/all/).</sub>
+
+</details>
 
 ---
 
