@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # 11 — V4 Blueprint: Interactive 3D Voxel/Low-Poly Asto Companion Modal, Head-Patting Animation, 4-Track Shuffled Lo-Fi Playlist & Complete Legal Disclosures
 
 > **Date:** 2026-12-16  

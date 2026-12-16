@@ -1,7 +1,13 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GAME_BEST_STORAGE_KEY } from "@/lib/security";
+import { GAME_BEST_STORAGE_KEY } from "@/lib/storage-keys";
 
 type GameStatus = "idle" | "playing" | "gameover";
 

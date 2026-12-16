@@ -1,7 +1,17 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 import { existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { LOFI_TRACKS, pickNextShuffledIndex } from "@/lib/lofi-tracks";
+import {
+  LOFI_TRACKS,
+  pickNextSequentialIndex,
+  pickNextShuffledIndex,
+} from "@/lib/lofi-tracks";
 
 const PUBLIC_DIR = fileURLToPath(new URL("../../public", import.meta.url));
 
@@ -39,5 +49,13 @@ describe("V4 4-track shuffled Lo-Fi playlist", () => {
     const first = pickNextShuffledIndex(-1, LOFI_TRACKS.length, () => 0.75);
     expect(first).toBeGreaterThanOrEqual(0);
     expect(first).toBeLessThan(LOFI_TRACKS.length);
+  });
+
+  it("advances sequentially A -> B -> C -> D -> A", () => {
+    expect(pickNextSequentialIndex(0, LOFI_TRACKS.length)).toBe(1);
+    expect(pickNextSequentialIndex(1, LOFI_TRACKS.length)).toBe(2);
+    expect(pickNextSequentialIndex(2, LOFI_TRACKS.length)).toBe(3);
+    expect(pickNextSequentialIndex(3, LOFI_TRACKS.length)).toBe(0);
+    expect(pickNextSequentialIndex(-1, LOFI_TRACKS.length)).toBe(0);
   });
 });

@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # ADR-002: Next.js Security Headers, Cookie-Free Architecture & Autonomous CI/CD
 
 - **Status:** Accepted (Phase 3)

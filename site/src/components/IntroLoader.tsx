@@ -1,8 +1,14 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { AstoMark } from "@/components/AstoMark";
-import { INTRO_SESSION_KEY } from "@/lib/security";
+import { INTRO_SESSION_KEY } from "@/lib/storage-keys";
 
 export function IntroLoader() {
   const [visible, setVisible] = useState(false);

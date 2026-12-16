@@ -1,3 +1,9 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 export interface LofiTrack {
   readonly id: string;
   readonly title: string;
@@ -66,6 +72,18 @@ export const LOFI_TRACKS: readonly LofiTrack[] = [
     promotedByUrl: "https://www.chosic.com/free-music/all/",
   },
 ] as const;
+
+/**
+ * Picks the next sequential track index in `[0, length)`, wrapping `D -> A`.
+ */
+export function pickNextSequentialIndex(
+  currentIndex: number,
+  length: number,
+): number {
+  if (length <= 1) return 0;
+  if (currentIndex < 0 || currentIndex >= length) return 0;
+  return (currentIndex + 1) % length;
+}
 
 /**
  * Picks a random track index in `[0, length)` guaranteed not to repeat

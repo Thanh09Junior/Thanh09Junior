@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # 05 — Phase 2 Asset & `README.md` Rationale
 
 > **Phase:** Phase 2 (Bespoke Non-AI Visual Assets & GitHub `README.md` Overhaul)

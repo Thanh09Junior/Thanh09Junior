@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # Thanh09Junior — Phased AIDD Project Plan
 
 > **Architecture:** Single repository (`Thanh09Junior/Thanh09Junior`) with root `README.md` + `assets/` for the GitHub profile and `site/` as the **Next.js (App Router, TypeScript, Tailwind CSS)** Vercel Root Directory.

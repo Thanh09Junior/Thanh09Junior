@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # Phase 5 — Cross-Device QA, Lighthouse ≥ 95, Cookie & Security Audit Report
 
 > **Date:** 2026-12-16  

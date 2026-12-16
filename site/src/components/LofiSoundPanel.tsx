@@ -1,12 +1,24 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LOFI_TRACKS, pickNextShuffledIndex } from "@/lib/lofi-tracks";
+import {
+  LOFI_TRACKS,
+  pickNextSequentialIndex,
+  pickNextShuffledIndex,
+} from "@/lib/lofi-tracks";
+
+type PlaybackMode = "sequential" | "shuffle";
 
 /**
- * Awwwards-inspired minimalist floating sound controller playing 4 verified,
+ * Minimalist editorial ambient sound controller playing 4 verified,
  * human-composed royalty-free Lo-Fi tracks self-hosted unmodified under
- * `/audio/*.mp3` in non-repeating shuffle loop mode.
+ * `/audio/*.mp3` with Sequential (A -> B -> C -> D -> A) and Shuffle modes.
  *
  * Strictly zero autoplay (`preload="none"` — 0 bytes fetched until user click),
  * zero third-party runtime requests, and zero cookies.
@@ -16,8 +28,12 @@ export function LofiSoundPanel() {
   const hasStartedRef = useRef(false);
   const historyRef = useRef<number[]>([]);
   const playRequestIdRef = useRef(0);
+  const trackIndexRef = useRef(0);
+  const modeRef = useRef<PlaybackMode>("sequential");
+  const prevVolumeRef = useRef(0.5);
 
   const [trackIndex, setTrackIndex] = useState(0);
+  const [mode, setMode] = useState<PlaybackMode>("sequential");
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
   const [expanded, setExpanded] = useState(false);
@@ -33,18 +49,22 @@ export function LofiSoundPanel() {
       const reqId = ++playRequestIdRef.current;
 
       if (pushHistory && hasStartedRef.current) {
-        historyRef.current = [...historyRef.current.slice(-15), trackIndex];
+        historyRef.current = [
+          ...historyRef.current.slice(-15),
+          trackIndexRef.current,
+        ];
       }
 
       hasStartedRef.current = true;
+      trackIndexRef.current = nextIndex;
       setTrackIndex(nextIndex);
 
-      if (audio.getAttribute("src") !== target.src) {
-        audio.setAttribute("src", target.src);
-        audio.load();
-      }
-
+      // Manage `src` imperatively (never via JSX prop) so React re-renders
+      // never reset HTMLAudioElement playback during auto-advance.
+      audio.src = target.src;
+      audio.load();
       audio.volume = volume;
+
       try {
         await audio.play();
         if (playRequestIdRef.current !== reqId) return;
@@ -54,8 +74,14 @@ export function LofiSoundPanel() {
         setPlaying(false);
       }
     },
-    [trackIndex, volume],
+    [volume],
   );
+
+  const getNextIndex = useCallback((current: number): number => {
+    return modeRef.current === "shuffle"
+      ? pickNextShuffledIndex(current, LOFI_TRACKS.length)
+      : pickNextSequentialIndex(current, LOFI_TRACKS.length);
+  }, []);
 
   const toggleSound = useCallback(async () => {
     const audio = audioRef.current;
@@ -69,7 +95,10 @@ export function LofiSoundPanel() {
     }
 
     if (!hasStartedRef.current) {
-      const initialIndex = pickNextShuffledIndex(-1, LOFI_TRACKS.length);
+      const initialIndex =
+        modeRef.current === "shuffle"
+          ? pickNextShuffledIndex(-1, LOFI_TRACKS.length)
+          : trackIndexRef.current;
       await loadAndPlayIndex(initialIndex, false);
       return;
     }
@@ -86,44 +115,66 @@ export function LofiSoundPanel() {
     }
   }, [loadAndPlayIndex, playing, volume]);
 
-  const handleShuffleNext = useCallback(() => {
-    const nextIndex = pickNextShuffledIndex(trackIndex, LOFI_TRACKS.length);
+  const handleNext = useCallback(() => {
+    const nextIndex = getNextIndex(trackIndexRef.current);
     void loadAndPlayIndex(nextIndex, true);
-  }, [loadAndPlayIndex, trackIndex]);
+  }, [getNextIndex, loadAndPlayIndex]);
 
   const handlePrev = useCallback(() => {
     const prevFromHistory = historyRef.current.pop();
     const prevIndex =
       prevFromHistory !== undefined
         ? prevFromHistory
-        : (trackIndex - 1 + LOFI_TRACKS.length) % LOFI_TRACKS.length;
+        : (trackIndexRef.current - 1 + LOFI_TRACKS.length) %
+          LOFI_TRACKS.length;
     void loadAndPlayIndex(prevIndex, false);
-  }, [loadAndPlayIndex, trackIndex]);
+  }, [loadAndPlayIndex]);
 
   const handleSelectTrack = useCallback(
     (index: number) => {
-      if (index === trackIndex && playing) {
+      if (index === trackIndexRef.current && playing) {
         playRequestIdRef.current += 1;
         audioRef.current?.pause();
         setPlaying(false);
         return;
       }
-      void loadAndPlayIndex(index, index !== trackIndex);
+      void loadAndPlayIndex(index, index !== trackIndexRef.current);
     },
-    [loadAndPlayIndex, playing, trackIndex],
+    [loadAndPlayIndex, playing],
   );
 
   const handleTrackEnded = useCallback(() => {
-    const nextIndex = pickNextShuffledIndex(trackIndex, LOFI_TRACKS.length);
+    const nextIndex = getNextIndex(trackIndexRef.current);
     void loadAndPlayIndex(nextIndex, true);
-  }, [loadAndPlayIndex, trackIndex]);
+  }, [getNextIndex, loadAndPlayIndex]);
+
+  const handleToggleMode = useCallback(() => {
+    setMode((prev) => {
+      const next: PlaybackMode =
+        prev === "sequential" ? "shuffle" : "sequential";
+      modeRef.current = next;
+      return next;
+    });
+  }, []);
 
   const handleVolumeChange = useCallback((nextVolume: number) => {
     setVolume(nextVolume);
+    if (nextVolume > 0.02) {
+      prevVolumeRef.current = nextVolume;
+    }
     if (audioRef.current) {
       audioRef.current.volume = nextVolume;
     }
   }, []);
+
+  const handleToggleMute = useCallback(() => {
+    if (volume > 0.02) {
+      prevVolumeRef.current = volume;
+      handleVolumeChange(0);
+    } else {
+      handleVolumeChange(prevVolumeRef.current > 0.02 ? prevVolumeRef.current : 0.5);
+    }
+  }, [handleVolumeChange, volume]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -140,27 +191,25 @@ export function LofiSoundPanel() {
     >
       <audio
         ref={audioRef}
-        src={activeTrack.src}
         preload="none"
         onPause={() => setPlaying(false)}
         onPlay={() => setPlaying(true)}
         onEnded={handleTrackEnded}
       />
 
-      {/* Primary floating pill placed first in DOM for natural forward Tab into expanded panel */}
-      <div className="flex items-center gap-1 rounded-full border border-border-strong/75 bg-elevated/92 p-1 shadow-sm backdrop-blur-md">
+      {/* Compact editorial dock placed first in DOM for natural forward Tab into drawer */}
+      <div className="flex items-center rounded-full border border-border-strong/75 bg-elevated/95 p-1 shadow-sm backdrop-blur-md">
         <button
           type="button"
           onClick={() => void toggleSound()}
           aria-pressed={playing}
           aria-label={
             playing
-              ? `Lo-Fi On — pause ${activeTrack.title} by ${activeTrack.artist}`
-              : `Sound Off — play shuffled Lo-Fi playlist`
+              ? `Pause ${activeTrack.title} by ${activeTrack.artist}`
+              : `Play ambient Lo-Fi (${activeTrack.title})`
           }
-          className="btn-tactile inline-flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-xs font-semibold tracking-tight text-ink-primary hover:bg-surface/80 cursor-pointer"
+          className="btn-tactile inline-flex min-h-11 items-center gap-2.5 rounded-full px-3.5 text-xs font-medium tracking-tight text-ink-primary hover:bg-surface/80 cursor-pointer"
         >
-          {/* Awwwards-inspired 4-bar equalizer */}
           <span
             aria-hidden="true"
             className="flex h-3.5 items-end gap-[2.5px]"
@@ -187,10 +236,15 @@ export function LofiSoundPanel() {
             />
           </span>
 
-          <span className="font-mono text-[11px] uppercase">
-            {playing ? "Lo-Fi On" : "Sound Off"}
+          <span className="max-w-[120px] truncate font-mono text-[11px] tracking-wide">
+            {playing ? activeTrack.title : "Ambient"}
           </span>
         </button>
+
+        <span
+          aria-hidden="true"
+          className="mx-0.5 h-5 w-px bg-hairline"
+        />
 
         <button
           type="button"
@@ -198,9 +252,7 @@ export function LofiSoundPanel() {
           aria-expanded={expanded}
           aria-controls="lofi-studio-panel"
           aria-label={
-            expanded
-              ? "Hide Lo-Fi playlist and volume controls"
-              : "Show Lo-Fi playlist and volume controls"
+            expanded ? "Close playlist drawer" : "Open playlist drawer"
           }
           className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary hover:bg-surface/80 hover:text-ink-primary cursor-pointer"
         >
@@ -215,11 +267,15 @@ export function LofiSoundPanel() {
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            {volume > 0.02 ? (
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            {expanded ? (
+              <polyline points="6 9 12 15 18 9" />
             ) : (
-              <line x1="22" y1="9" x2="16" y2="15" />
+              <>
+                <line x1="4" y1="7" x2="16" y2="7" />
+                <line x1="4" y1="12" x2="16" y2="12" />
+                <line x1="4" y1="17" x2="12" y2="17" />
+                <polyline points="17 15 20 12 17 9" />
+              </>
             )}
           </svg>
         </button>
@@ -228,25 +284,77 @@ export function LofiSoundPanel() {
       {expanded && (
         <div
           id="lofi-studio-panel"
-          className="flex w-[312px] max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-2xl border border-border-strong/75 bg-elevated/95 p-4 shadow-sm backdrop-blur-md"
+          className="flex w-[324px] max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-xl border border-border-strong/75 bg-elevated/96 p-4 shadow-sm backdrop-blur-md"
         >
-          {/* Now Playing header */}
-          <div className="flex items-start justify-between gap-2">
+          {/* Top bar: track counter + playback mode toggle */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] tracking-wider text-ink-muted uppercase tabular-nums">
+              0{trackIndex + 1} / 0{LOFI_TRACKS.length} ·{" "}
+              {playing ? "Playing" : "Paused"}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleToggleMode}
+              aria-label={
+                mode === "sequential"
+                  ? "Playback mode: Sequential loop. Switch to Shuffle."
+                  : "Playback mode: Shuffle loop. Switch to Sequential."
+              }
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-hairline bg-surface/60 px-2 py-1 font-mono text-[10px] text-ink-secondary transition-colors hover:border-border-strong hover:text-ink-primary cursor-pointer"
+            >
+              {mode === "shuffle" ? (
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="16 3 21 3 21 8" />
+                  <line x1="4" y1="20" x2="21" y2="3" />
+                  <polyline points="21 16 21 21 16 21" />
+                  <line x1="15" y1="15" x2="21" y2="21" />
+                  <line x1="4" y1="4" x2="9" y2="9" />
+                </svg>
+              ) : (
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              )}
+              <span>{mode === "shuffle" ? "Shuffle" : "Order"}</span>
+            </button>
+          </div>
+
+          {/* Active track & transport */}
+          <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-0.5">
-              <span className="font-mono text-[10px] font-medium text-accent uppercase">
-                {playing ? "Now Playing" : "Ready"} · Shuffle Loop · 0
-                {trackIndex + 1}/0{LOFI_TRACKS.length}
-              </span>
-              <p className="truncate text-sm font-semibold text-ink-primary">
+              <p className="truncate text-sm font-semibold tracking-tight text-ink-primary">
                 {activeTrack.title}
               </p>
-              <p className="text-[11px] text-ink-secondary">
-                by{" "}
+              <p className="text-[11px] leading-snug text-ink-secondary">
                 <a
                   href={activeTrack.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link underline decoration-link/50 underline-offset-2 hover:decoration-link"
+                  className="text-ink-secondary underline decoration-border-strong underline-offset-2 hover:text-ink-primary"
                 >
                   {activeTrack.artist}
                 </a>{" "}
@@ -255,24 +363,23 @@ export function LofiSoundPanel() {
                   href={activeTrack.licenseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link underline decoration-link/50 underline-offset-2 hover:decoration-link"
+                  className="text-ink-muted underline decoration-border-strong/70 underline-offset-2 hover:text-ink-primary"
                 >
                   {activeTrack.licenseShort}
                 </a>
               </p>
             </div>
 
-            {/* Prev / Shuffle-Next transport buttons (44x44px touch targets) */}
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Previous Lo-Fi track"
-                className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline text-ink-secondary hover:border-border-strong hover:text-ink-primary cursor-pointer"
+                aria-label="Previous track"
+                className="btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline text-ink-secondary hover:border-border-strong hover:text-ink-primary cursor-pointer"
               >
                 <svg
-                  width="15"
-                  height="15"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -287,13 +394,15 @@ export function LofiSoundPanel() {
               </button>
               <button
                 type="button"
-                onClick={handleShuffleNext}
-                aria-label="Shuffle next Lo-Fi track"
-                className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline text-ink-secondary hover:border-border-strong hover:text-ink-primary cursor-pointer"
+                onClick={handleNext}
+                aria-label={
+                  mode === "shuffle" ? "Shuffle next track" : "Next track"
+                }
+                className="btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline text-ink-secondary hover:border-border-strong hover:text-ink-primary cursor-pointer"
               >
                 <svg
-                  width="15"
-                  height="15"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -309,10 +418,10 @@ export function LofiSoundPanel() {
             </div>
           </div>
 
-          {/* 4-Track selector list (min-h-11 touch targets) */}
+          {/* Editorial numbered tracklist */}
           <ul
             aria-label="Lo-Fi playlist tracks"
-            className="flex flex-col gap-1 border-t border-hairline pt-2.5"
+            className="flex flex-col border-t border-hairline pt-2"
           >
             {LOFI_TRACKS.map((track, idx) => {
               const isCurrent = idx === trackIndex;
@@ -322,23 +431,16 @@ export function LofiSoundPanel() {
                     type="button"
                     onClick={() => handleSelectTrack(idx)}
                     aria-current={isCurrent ? "true" : undefined}
-                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                    className={`flex min-h-11 w-full items-center justify-between gap-2 border-l-2 px-2.5 py-2 text-left transition-colors cursor-pointer ${
                       isCurrent
-                        ? "bg-surface text-ink-primary"
-                        : "text-ink-secondary hover:bg-surface/65 hover:text-ink-primary"
+                        ? "border-accent bg-surface/85 text-ink-primary"
+                        : "border-transparent text-ink-secondary hover:bg-surface/50 hover:text-ink-primary"
                     }`}
                   >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                          isCurrent && playing
-                            ? "bg-accent"
-                            : isCurrent
-                              ? "bg-link/70"
-                              : "bg-border-strong/50"
-                        }`}
-                      />
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="font-mono text-[10px] text-ink-muted tabular-nums">
+                        0{idx + 1}
+                      </span>
                       <span className="truncate text-xs font-medium">
                         {track.title}
                       </span>
@@ -352,14 +454,33 @@ export function LofiSoundPanel() {
             })}
           </ul>
 
-          {/* Volume slider */}
-          <div className="flex items-center gap-3 border-t border-hairline pt-2.5">
-            <label
-              htmlFor="lofi-volume-slider"
-              className="font-mono text-[10px] text-ink-muted uppercase"
+          {/* Dedicated mute button + volume slider */}
+          <div className="flex items-center gap-2.5 border-t border-hairline pt-2.5">
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={volume > 0.02 ? "Mute audio" : "Unmute audio"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-secondary hover:bg-surface/70 hover:text-ink-primary cursor-pointer"
             >
-              Vol
-            </label>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                {volume > 0.02 ? (
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                ) : (
+                  <line x1="22" y1="9" x2="16" y2="15" />
+                )}
+              </svg>
+            </button>
             <input
               id="lofi-volume-slider"
               type="range"
@@ -368,10 +489,10 @@ export function LofiSoundPanel() {
               step={0.05}
               value={volume}
               onChange={(e) => handleVolumeChange(Number(e.target.value))}
-              aria-label="Lo-Fi ambient volume"
-              className="h-1.5 flex-1 accent-accent cursor-pointer"
+              aria-label="Ambient volume"
+              className="h-1 flex-1 accent-accent cursor-pointer"
             />
-            <span className="w-8 text-right font-mono text-[11px] text-ink-muted tabular-nums">
+            <span className="w-8 text-right font-mono text-[10px] text-ink-muted tabular-nums">
               {Math.round(volume * 100)}%
             </span>
           </div>

@@ -1,3 +1,9 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 import Link from "next/link";
 import { PixelFox } from "@/components/PixelFox";
 

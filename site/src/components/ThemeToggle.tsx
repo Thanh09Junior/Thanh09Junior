@@ -1,7 +1,13 @@
+/*
+ * Copyright 2026 Van Trung Thanh (Thanh09Junior)
+ * Licensed under the Apache License, Version 2.0 (see LICENSE).
+ * Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+ */
+
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/security";
+import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/storage-keys";
 
 type Theme = "light" | "dark";
 

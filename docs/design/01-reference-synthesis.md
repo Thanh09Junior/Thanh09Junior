@@ -1,3 +1,9 @@
+<!--
+  Copyright 2026 Van Trung Thanh (Thanh09Junior)
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source & project home: https://github.com/Thanh09Junior/Thanh09Junior
+-->
+
 # 01 — Reference Synthesis & Anti-AI-Slop Standards
 
 > **Phase:** Phase 1 (Reference Extraction, Brand Identity & Design Specification)
