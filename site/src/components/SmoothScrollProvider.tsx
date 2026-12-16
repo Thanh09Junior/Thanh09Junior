@@ -60,7 +60,18 @@ export function SmoothScrollProvider() {
     };
     rafId = window.requestAnimationFrame(raf);
 
+    const onScrollLock = (event: Event) => {
+      const custom = event as CustomEvent<{ locked?: boolean }>;
+      if (custom.detail?.locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+    window.addEventListener("asto:scroll-lock", onScrollLock);
+
     return () => {
+      window.removeEventListener("asto:scroll-lock", onScrollLock);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

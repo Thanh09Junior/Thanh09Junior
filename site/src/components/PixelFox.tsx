@@ -1,6 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useRef, useState } from "react";
+
+const Asto3DModal = dynamic(
+  () => import("@/components/Asto3DModal").then((mod) => mod.Asto3DModal),
+  { ssr: false },
+);
 
 export interface PixelFoxProps {
   width?: number;
@@ -103,13 +109,6 @@ export function PixelFox({
   );
 }
 
-const COMPANION_NOTES = [
-  "0 cookies · 8 security headers active.",
-  "Spec first, verify empirically, then ship.",
-  "Paired with JuniorThanhBQ · Ho Chi Minh City.",
-  "Ready for Arctic Dash on /play.",
-] as const;
-
 export interface PixelFoxCompanionProps {
   size?: number;
   className?: string;
@@ -119,42 +118,71 @@ export function PixelFoxCompanion({
   size = 112,
   className = "",
 }: PixelFoxCompanionProps) {
-  const [noteIndex, setNoteIndex] = useState(0);
-  const [perked, setPerked] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  const handleInteract = () => {
-    setNoteIndex((prev) => (prev + 1) % COMPANION_NOTES.length);
-    setPerked(true);
-    window.setTimeout(() => setPerked(false), 260);
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -ny * 10, ry: nx * 12 });
   };
+
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0 });
+  };
+
+  const handleCloseModal = useCallback(() => {
+    setModalOpen(false);
+  }, []);
+
+  const hasTilt = tilt.rx !== 0 || tilt.ry !== 0;
 
   return (
     <div className={`flex flex-col items-center gap-4 ${className}`}>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={handleInteract}
-        aria-label="Interact with Asto, the blue-eyed Arctic White Fox companion"
-        className={`group btn-tactile relative flex items-center justify-center rounded-2xl border border-hairline/90 bg-elevated/70 p-6 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-link/60 hover:shadow-sm cursor-pointer ${
-          perked ? "-translate-y-1.5 scale-[1.03]" : ""
-        }`}
+        onClick={() => setModalOpen(true)}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetTilt}
+        aria-haspopup="dialog"
+        aria-expanded={modalOpen}
+        aria-label="Open 3D Asto Studio — click to interact with Asto"
+        style={
+          hasTilt
+            ? {
+                transform: `perspective(600px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              }
+            : undefined
+        }
+        className="group btn-tactile relative flex items-center justify-center rounded-2xl border border-hairline/90 bg-elevated/74 p-6 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-link/70 hover:shadow-md cursor-pointer"
       >
         <PixelFox
           width={size}
           height={size}
           animated
-          className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1"
+          className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1 group-hover:scale-[1.03]"
         />
         <span
           aria-hidden="true"
-          className="absolute right-3 bottom-3 flex h-2 w-2 rounded-full bg-link/80"
+          className="absolute right-3 bottom-3 flex h-2 w-2 rounded-full bg-link/85"
         />
       </button>
-      <p
-        aria-live="polite"
-        className="max-w-[30ch] text-center text-xs font-medium text-ink-secondary transition-opacity duration-200"
-      >
-        {COMPANION_NOTES[noteIndex]}
+      <p className="max-w-[30ch] text-center font-mono text-[11px] font-medium text-ink-secondary">
+        Open 3D Asto · Click to interact
       </p>
+
+      {modalOpen && (
+        <Asto3DModal
+          open={modalOpen}
+          onClose={handleCloseModal}
+          triggerRef={triggerRef}
+        />
+      )}
     </div>
   );
 }

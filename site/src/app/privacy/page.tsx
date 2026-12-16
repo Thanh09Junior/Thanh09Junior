@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HairlineRule, Reveal } from "@/components/MotionPrimitives";
+import { LOFI_TRACKS } from "@/lib/lofi-tracks";
 import {
   GAME_BEST_STORAGE_KEY,
   INTRO_SESSION_KEY,
@@ -189,36 +190,125 @@ export default function PrivacyPage() {
               </div>
 
               <dl className="flex flex-col gap-6 border-t border-hairline pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-2">
                   <dt className="text-xs font-semibold text-ink-muted uppercase">
-                    Ambient Lo-Fi Music — &ldquo;Study And Relax&rdquo; by Kevin MacLeod
+                    Ambient Lo-Fi Playlist (4 Royalty-Free Tracks · Self-Hosted Unmodified)
+                  </dt>
+                  <dd className="flex flex-col gap-2 text-sm leading-relaxed text-ink-secondary">
+                    <ul className="flex flex-col gap-2">
+                      {LOFI_TRACKS.map((track) => (
+                        <li key={track.id}>
+                          &ldquo;{track.title}&rdquo; by{" "}
+                          <a
+                            href={track.artistUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                          >
+                            {track.artist}
+                          </a>{" "}
+                          (
+                          <a
+                            href={track.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                          >
+                            Chosic
+                          </a>
+                          ) ·{" "}
+                          <a
+                            href={track.licenseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                          >
+                            {track.licenseShort}
+                          </a>{" "}
+                          ·{" "}
+                          <code className="font-mono text-xs text-ink-primary">
+                            {track.src}
+                          </code>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs text-ink-muted">
+                      Music promoted by{" "}
+                      <a
+                        href="https://www.chosic.com/free-music/all/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link underline decoration-link/50 underline-offset-2 hover:decoration-link"
+                      >
+                        chosic.com/free-music/all/
+                      </a>
+                      . All 4 MP3 files are self-hosted unmodified with opt-in
+                      playback (<code className="font-mono">preload=&quot;none&quot;</code>)
+                      and zero third-party streaming beacons.
+                    </p>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Self-Hosted Typefaces (SIL Open Font License 1.1)
                   </dt>
                   <dd className="text-sm leading-relaxed text-ink-secondary">
-                    Source:{" "}
+                    <strong>Plus Jakarta Sans</strong> (Tokotype),{" "}
+                    <strong>Newsreader</strong> (Production Type), and{" "}
+                    <strong>JetBrains Mono</strong> (JetBrains) — licensed under{" "}
                     <a
-                      href="https://incompetech.com/wordpress/2020/01/study-and-relax/"
+                      href="https://openfontlicense.org/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
                     >
-                      incompetech.com/wordpress/2020/01/study-and-relax/
+                      SIL OFL 1.1
                     </a>{" "}
-                    · License:{" "}
+                    and bundled at build time via{" "}
+                    <code className="font-mono text-ink-primary">
+                      next/font/google
+                    </code>{" "}
+                    (zero external font CDN requests).
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Creative, 3D &amp; Motion Libraries (MIT License) + Utility Icons
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
                     <a
-                      href="https://creativecommons.org/licenses/by/4.0/"
+                      href="https://threejs.org/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
                     >
-                      Creative Commons Attribution 4.0 International (CC BY 4.0)
-                    </a>
-                    . Compliance: Self-hosted unmodified as{" "}
+                      Three.js
+                    </a>{" "}
+                    (MIT — powers{" "}
                     <code className="font-mono text-ink-primary">
-                      /audio/study-and-relax.mp3
+                      ArcticAtmosphere
                     </code>{" "}
-                    (no third-party streaming beacons) with explicit author,
-                    title, source, and license attribution in both the audio
-                    controller and this notice.
+                    &amp;{" "}
+                    <code className="font-mono text-ink-primary">
+                      Asto3DCompanion
+                    </code>
+                    ) and{" "}
+                    <a
+                      href="https://lenis.darkroom.engineering/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      Lenis
+                    </a>{" "}
+                    (MIT — powers{" "}
+                    <code className="font-mono text-ink-primary">
+                      SmoothScrollProvider
+                    </code>
+                    ). Minimal 24&times;24 geometric UI stroke icons follow
+                    standard Feather / Lucide conventions (MIT / ISC).
                   </dd>
                 </div>
 
@@ -253,12 +343,19 @@ export default function PrivacyPage() {
 
                 <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
                   <dt className="text-xs font-semibold text-ink-muted uppercase">
-                    Repository Code &amp; Original SVG/Canvas Artwork
+                    Original Hand-Coded Assets &amp; Repository Source (Apache License 2.0)
                   </dt>
                   <dd className="text-sm leading-relaxed text-ink-secondary">
                     Original source code, side-profile crest (
                     <code className="font-mono text-ink-primary">AstoMark</code>
-                    ), pixel art, and banners are published under the{" "}
+                    ),{" "}
+                    <code className="font-mono text-ink-primary">PixelFox</code>
+                    , articulated 3D Three.js Asto model (
+                    <code className="font-mono text-ink-primary">
+                      Asto3DCompanion
+                    </code>
+                    ), and SVG banners are 100% hand-coded originals (zero
+                    AI-generated media) published under the{" "}
                     <a
                       href="https://github.com/Thanh09Junior/Thanh09Junior/blob/main/LICENSE"
                       target="_blank"

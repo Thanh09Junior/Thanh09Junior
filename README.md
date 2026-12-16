@@ -51,10 +51,16 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 ## Privacy, licensing & legal
 
 - **Privacy & Cookie-Free Notice:** The live homepage ([thanh09junior.vercel.app/privacy](https://thanh09junior.vercel.app/privacy)) sets **zero HTTP cookies**, loads **zero third-party runtime trackers or beacons**, and stores only three strictly functional on-device UI keys (`asto-theme`, `asto-dash-best`, `asto-intro-seen`).
-- **Third-Party Media & Attribution:**
-  - **Ambient Lo-Fi Music:** *"Study And Relax"* by **Kevin MacLeod** ([incompetech.com/wordpress/2020/01/study-and-relax/](https://incompetech.com/wordpress/2020/01/study-and-relax/)) — licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Self-hosted unmodified at `site/public/audio/study-and-relax.mp3` with opt-in playback (`preload="none"`) and full title, author, source, and license attribution in the audio controller, `/privacy`, and this README.
-  - **GitHub Account Avatar:** *"Downy Arctic Fox"* photograph by **Caleb Falkenhagen** ([pexels.com/photo/downy-arctic-fox-27067817/](https://www.pexels.com/photo/downy-arctic-fox-27067817/)) — used under the [Pexels License](https://www.pexels.com/license/) strictly as the GitHub account avatar; intentionally excluded from `site/` and `assets/`.
-- **Terms & Original Work:** All bespoke crests (`AstoMark`), SVG banners (`assets/`), pixel sprites, and repository source code are original hand-coded works (zero AI-generated media) released under the [Apache License 2.0](LICENSE).
+- **Royalty-Free Ambient Lo-Fi Playlist (Self-Hosted Unmodified under `site/public/audio/`, Opt-In `preload="none"`):**
+  - *"Morning Routine [Lofi Study Music]"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/29425/)) — [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+  - *"Ethereal"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/37396/)) — [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/)
+  - *"Lost And Found"* by **Purrple Cat** ([purrplecat.com](https://purrplecat.com/) · [Chosic](https://www.chosic.com/download-audio/45361/)) — [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+  - *"Waiting"* by **Ghostrifter Official** ([SoundCloud](https://soundcloud.com/ghostrifter-official) · [Chosic](https://www.chosic.com/download-audio/32018/)) — [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+  - Music promoted by [chosic.com/free-music/all/](https://www.chosic.com/free-music/all/).
+- **Self-Hosted Typefaces (`SIL Open Font License 1.1`):** **Plus Jakarta Sans** (Tokotype), **Newsreader** (Production Type), and **JetBrains Mono** (JetBrains) — bundled at build time via `next/font/google` ([openfontlicense.org](https://openfontlicense.org/), zero external font CDN requests).
+- **Creative, 3D & Motion Libraries (`MIT License`) & Icons:** **Three.js** ([threejs.org](https://threejs.org/) — `ArcticAtmosphere.tsx` & `Asto3DCompanion.tsx`), **Lenis** ([lenis.darkroom.engineering](https://lenis.darkroom.engineering/) — `SmoothScrollProvider.tsx`), and minimal 24×24 geometric UI stroke icons following Feather/Lucide conventions (MIT/ISC).
+- **GitHub Account Avatar Only:** *"Downy Arctic Fox"* photograph by **Caleb Falkenhagen** ([pexels.com/photo/downy-arctic-fox-27067817/](https://www.pexels.com/photo/downy-arctic-fox-27067817/)) — used under the [Pexels License](https://www.pexels.com/license/) strictly as the GitHub account avatar; intentionally excluded from `site/` and `assets/`.
+- **Original Hand-Coded Assets (`Apache License 2.0`):** `AstoMark` side-profile crest, `PixelFox`, articulated 3D Three.js Asto model (`Asto3DCompanion`), SVG banners (`assets/`), and repository source code are 100% hand-coded originals (zero AI-generated media) released under the [Apache License 2.0](LICENSE).
 
 ---
 
