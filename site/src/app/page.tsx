@@ -39,7 +39,7 @@ export default function HomePage() {
                 href={SITE_META.principalGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="not-italic text-link underline-offset-4 hover:underline"
+                className="text-link underline-offset-4 hover:underline"
               >
                 {SITE_META.principalName}
               </a>

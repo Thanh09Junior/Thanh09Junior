@@ -20,8 +20,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: ["400"],
+  style: ["italic"],
   display: "swap",
 });
 
@@ -30,6 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
