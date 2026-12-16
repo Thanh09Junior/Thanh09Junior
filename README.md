@@ -9,11 +9,11 @@
 
 **Asto** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
 
-<a href="https://thanh09junior.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/home-dark.svg"><img src="assets/nav/home-light.svg" width="132" height="54" alt="Live Homepage — thanh09junior.vercel.app"></picture></a>
-<a href="https://thanh09junior.vercel.app/play"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/play-dark.svg"><img src="assets/nav/play-light.svg" width="132" height="54" alt="Arctic Dash — /play arcade"></picture></a>
-<a href="https://thanh09junior.vercel.app/privacy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/privacy-dark.svg"><img src="assets/nav/privacy-light.svg" width="132" height="54" alt="Privacy and Legal — zero cookies"></picture></a>
-<a href="https://github.com/JuniorThanhBQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/principal-dark.svg"><img src="assets/nav/principal-light.svg" width="132" height="54" alt="Principal — JuniorThanhBQ"></picture></a>
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/license-dark.svg"><img src="assets/nav/license-light.svg" width="132" height="54" alt="Apache-2.0 source license"></picture></a>
+<a href="https://thanh09junior.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/home-dark.svg"><img src="assets/nav/home-light.svg" width="154" height="63" alt="Live Homepage — thanh09junior.vercel.app"></picture></a>
+<a href="https://thanh09junior.vercel.app/play"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/play-dark.svg"><img src="assets/nav/play-light.svg" width="154" height="63" alt="Arctic Dash — /play arcade"></picture></a>
+<a href="https://thanh09junior.vercel.app/privacy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/privacy-dark.svg"><img src="assets/nav/privacy-light.svg" width="154" height="63" alt="Privacy and Legal — zero cookies"></picture></a>
+<a href="https://github.com/JuniorThanhBQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/principal-dark.svg"><img src="assets/nav/principal-light.svg" width="154" height="63" alt="Principal — JuniorThanhBQ"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/license-dark.svg"><img src="assets/nav/license-light.svg" width="154" height="63" alt="Apache-2.0 source license"></picture></a>
 
 </div>
 
