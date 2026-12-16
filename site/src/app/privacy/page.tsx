@@ -164,6 +164,116 @@ export default function PrivacyPage() {
             </section>
           </Reveal>
 
+          {/* Third-Party Media, Licenses & Attribution */}
+          <Reveal delayMs={125}>
+            <section
+              aria-labelledby="licensing-heading"
+              className="grid grid-cols-1 gap-8 rounded-xl border border-hairline/90 bg-elevated/74 p-7 backdrop-blur-sm lg:grid-cols-12 lg:p-10"
+            >
+              <div className="flex flex-col gap-3 lg:col-span-5">
+                <span className="font-mono text-xs font-medium text-accent">
+                  05 · Media, Licenses &amp; ToS
+                </span>
+                <h2
+                  id="licensing-heading"
+                  className="text-2xl font-semibold tracking-tight text-ink-primary"
+                >
+                  Third-Party Resources &amp; Compliance
+                </h2>
+                <p className="text-sm leading-relaxed text-ink-secondary">
+                  All visual emblems, banners, pixel sprites, and interactive
+                  graphics on this site are hand-coded originals with zero
+                  AI-generated media. Third-party creative assets used across
+                  the project are explicitly licensed and attributed below.
+                </p>
+              </div>
+
+              <dl className="flex flex-col gap-6 border-t border-hairline pt-6 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                <div className="flex flex-col gap-1.5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Ambient Lo-Fi Music — &ldquo;Study And Relax&rdquo; by Kevin MacLeod
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
+                    Source:{" "}
+                    <a
+                      href="https://incompetech.com/wordpress/2020/01/study-and-relax/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      incompetech.com/wordpress/2020/01/study-and-relax/
+                    </a>{" "}
+                    · License:{" "}
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      Creative Commons Attribution 4.0 International (CC BY 4.0)
+                    </a>
+                    . Compliance: Self-hosted unmodified as{" "}
+                    <code className="font-mono text-ink-primary">
+                      /audio/study-and-relax.mp3
+                    </code>{" "}
+                    (no third-party streaming beacons) with explicit author,
+                    title, source, and license attribution in both the audio
+                    controller and this notice.
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    GitHub Profile Avatar Only — Arctic Fox Photo by Caleb Falkenhagen
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
+                    Source:{" "}
+                    <a
+                      href="https://www.pexels.com/photo/downy-arctic-fox-27067817/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      pexels.com/photo/downy-arctic-fox-27067817/
+                    </a>{" "}
+                    · License:{" "}
+                    <a
+                      href="https://www.pexels.com/license/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      Pexels License
+                    </a>
+                    . Compliance: Used strictly as the GitHub account profile
+                    avatar (never redistributed, sold, or hosted on this Vercel
+                    homepage or inside repository assets).
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Repository Code &amp; Original SVG/Canvas Artwork
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
+                    Original source code, side-profile crest (
+                    <code className="font-mono text-ink-primary">AstoMark</code>
+                    ), pixel art, and banners are published under the{" "}
+                    <a
+                      href="https://github.com/Thanh09Junior/Thanh09Junior/blob/main/LICENSE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      Apache License 2.0
+                    </a>
+                    .
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </Reveal>
+
           <Reveal delayMs={140}>
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8 text-sm text-ink-secondary">
               <p>

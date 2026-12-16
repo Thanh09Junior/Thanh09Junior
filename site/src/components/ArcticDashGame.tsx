@@ -819,22 +819,62 @@ export function ArcticDashGame() {
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-      // 1b. Aurora ribbon (Levels 3–5)
+      // 1b. Soft vertical-faded Arctic Aurora curtains (Levels 3–5, zero hard bottom edge)
       if (lvl.hasAurora) {
-        const auroraGrad = ctx.createLinearGradient(0, 14, WORLD_W, 96);
-        auroraGrad.addColorStop(0, "transparent");
-        auroraGrad.addColorStop(0.35, palette.auroraA);
-        auroraGrad.addColorStop(0.68, palette.auroraB);
-        auroraGrad.addColorStop(1, "transparent");
-        ctx.fillStyle = auroraGrad;
+        const ribbonCount = 3;
+        for (let r = 0; r < ribbonCount; r++) {
+          const baseY = 30 + r * 22;
+          const bandH = 38 + r * 8;
+          const phase = r * 2.1;
+          const speed = s.reducedMotion ? 0 : 0.9 + r * 0.25;
+          const grad = ctx.createLinearGradient(0, baseY - bandH * 0.5, 0, baseY + bandH * 0.9);
+          grad.addColorStop(0, "transparent");
+          grad.addColorStop(0.42, r % 2 === 0 ? palette.auroraA : palette.auroraB);
+          grad.addColorStop(1, "transparent");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          for (let x = 0; x <= WORLD_W; x += 40) {
+            const waveTop =
+              Math.sin(x * 0.0085 + s.elapsed * speed + phase) * 10 +
+              Math.cos(x * 0.017 - s.elapsed * speed * 0.6 + phase) * 5;
+            const yTop = baseY - bandH * 0.45 + waveTop;
+            if (x === 0) ctx.moveTo(x, yTop);
+            else ctx.lineTo(x, yTop);
+          }
+          for (let x = WORLD_W; x >= 0; x -= 40) {
+            const waveBot =
+              Math.sin(x * 0.0085 + s.elapsed * speed + phase + 0.6) * 12 +
+              Math.cos(x * 0.014 - s.elapsed * speed * 0.5 + phase) * 6;
+            const yBot = baseY + bandH * 0.75 + waveBot;
+            ctx.lineTo(x, yBot);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // 1c. Subtle organic drifting arctic clouds
+      ctx.fillStyle = effectiveDark
+        ? "rgba(148, 163, 184, 0.07)"
+        : "rgba(148, 181, 216, 0.22)";
+      const cloudSeeds = [
+        { ox: 120, y: 54, s: 1.0 },
+        { ox: 410, y: 38, s: 0.85 },
+        { ox: 690, y: 66, s: 1.1 },
+      ];
+      for (const c of cloudSeeds) {
+        const cx =
+          (((c.ox - s.peakFarOffset * 0.45) % (WORLD_W + 140)) +
+            (WORLD_W + 140)) %
+            (WORLD_W + 140) -
+          70;
+        const r = 13 * c.s;
         ctx.beginPath();
-        ctx.moveTo(0, 42);
-        const wave = s.reducedMotion ? 0 : Math.sin(s.elapsed * 1.4) * 14;
-        ctx.quadraticCurveTo(WORLD_W * 0.35, 16 + wave, WORLD_W * 0.65, 58 - wave);
-        ctx.quadraticCurveTo(WORLD_W * 0.85, 76 + wave * 0.5, WORLD_W, 38);
-        ctx.lineTo(WORLD_W, 96);
-        ctx.lineTo(0, 96);
-        ctx.closePath();
+        ctx.arc(cx, c.y, r, 0, Math.PI * 2);
+        ctx.arc(cx + r * 0.95, c.y - r * 0.35, r * 1.15, 0, Math.PI * 2);
+        ctx.arc(cx + r * 2.05, c.y - r * 0.1, r * 0.9, 0, Math.PI * 2);
+        ctx.arc(cx + r * 1.0, c.y + r * 0.2, r * 0.95, 0, Math.PI * 2);
         ctx.fill();
       }
 
