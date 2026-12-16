@@ -82,7 +82,7 @@ export function PixelFox({
       className={className}
       aria-hidden={decorative || undefined}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "Lumi — Blue-eyed Arctic White Fox"}
+      aria-label={decorative ? undefined : "Asto — Blue-eyed Arctic White Fox"}
     >
       <g className={animated ? "fox-tail-wag" : undefined}>
         {TAIL_PIXELS.map(([x, y, w, fill]) => (
@@ -104,10 +104,10 @@ export function PixelFox({
 }
 
 const COMPANION_NOTES = [
-  "0 cookies · 7 security headers active.",
+  "0 cookies · 8 security headers active.",
   "Spec first, verify empirically, then ship.",
   "Paired with JuniorThanhBQ · Ho Chi Minh City.",
-  "Arctic Snow & Polar Night synced.",
+  "Ready for Arctic Dash on /play.",
 ] as const;
 
 export interface PixelFoxCompanionProps {
@@ -133,7 +133,7 @@ export function PixelFoxCompanion({
       <button
         type="button"
         onClick={handleInteract}
-        aria-label="Interact with Lumi, the blue-eyed Arctic White Fox companion"
+        aria-label="Interact with Asto, the blue-eyed Arctic White Fox companion"
         className={`group btn-tactile relative flex items-center justify-center rounded-2xl border border-hairline/90 bg-elevated/70 p-6 backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-link/60 hover:shadow-sm cursor-pointer ${
           perked ? "-translate-y-1.5 scale-[1.03]" : ""
         }`}

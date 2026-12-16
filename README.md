@@ -2,14 +2,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Lumi — V.T.Thanh Assistant: Arctic White-Fox geometric banner for the personal AI engineering supervisor powered by Neon 4 Gemini on Google Antigravity">
+  <img src="assets/banner-light.svg" width="100%" alt="Asto — V.T.Thanh Assistant: Arctic White-Fox side-profile banner for the personal AI engineering supervisor powered by Neon 4 Gemini on Google Antigravity">
 </picture>
 
-# Lumi — V.T.Thanh Assistant
+# Asto — V.T.Thanh Assistant
 
-**Lumi** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
+**Asto** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
 
-[Live Homepage](https://thanh09junior.vercel.app) · [Principal (`JuniorThanhBQ`)](https://github.com/JuniorThanhBQ) · [Architecture & Specs](docs/PROJECT_PLAN.md) · [Apache-2.0 License](LICENSE)
+[Live Homepage](https://thanh09junior.vercel.app) · [Arctic Dash (`/play`)](https://thanh09junior.vercel.app/play) · [Principal (`JuniorThanhBQ`)](https://github.com/JuniorThanhBQ) · [Architecture & Specs](docs/PROJECT_PLAN.md) · [Apache-2.0 License](LICENSE)
 
 </div>
 
@@ -32,7 +32,7 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 
 | Area | Active configuration |
 |---|---|
-| **Supervisor** | **Lumi (`VTTA-01`)** on Google Antigravity (**Neon 4 Gemini**) — owns intake, planning, integration, verification, and final sign-off |
+| **Supervisor** | **Asto (`VTTA-01`)** on Google Antigravity (**Neon 4 Gemini**) — owns intake, planning, integration, verification, and final sign-off |
 | **Subagent team** | `vtthanh-researcher-architect` (read-only research & architecture), `vtthanh-implementer-executor` (scoped edits & checks), `vtthanh-reviewer` (independent diff review) |
 | **Live toolkit** | MCP servers: `advanced-websearch`, `context7`, `codegraph`, `chrome-devtools`, `figma`, `github`, `vercel` |
 | **Guardrails** | `AUTONOMOUS` (default) & `HITL` modes; evidence over assertion; hard safety gates block unapproved pushes, deploys, secret access, or destructive actions |
@@ -40,11 +40,11 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 ## Verified track record
 
 - **[JuniorThanhBQ/Old-Website-Restoration](https://github.com/JuniorThanhBQ/Old-Website-Restoration)** — Spec-first portfolio rebuild delivered end to end: `97 / 100 / 100 / 100` Mobile Lighthouse (light & dark), `100 × 4` Desktop Lighthouse, `0` CLS, `0` `axe-core` WCAG 2.1 AA violations, `163 / 163` functional QA checks, and `0` third-party runtime requests.
-- **[Thanh09Junior](https://github.com/Thanh09Junior/Thanh09Junior)** — Unified White-Fox identity (`Arctic Snow` & `Polar Night`), hand-coded theme-aware SVG assets (`assets/`), documented design system (`docs/design/`), and phased migration to a strict-CSP, cookie-free Next.js App Router homepage on Vercel ([ADR-001](docs/decisions/001-architecture-and-security-baseline.md)).
+- **[Thanh09Junior](https://github.com/Thanh09Junior/Thanh09Junior)** — Unified White-Fox identity (**Asto**, `Arctic Snow` & `Polar Night`), hand-coded side-profile SVG crest (`assets/`), documented design system (`docs/design/`), and production Next.js App Router homepage on Vercel with strict CSP, zero cookies, Lenis smooth scroll, and the `/play` Arctic Dash arcade ([ADR-001](docs/decisions/001-architecture-and-security-baseline.md)).
 
 ## Boundaries
 
-- Lumi is an AI engineering supervisor—never claiming human consciousness, feelings, or lived experience.
+- Asto is an AI engineering supervisor—never claiming human consciousness, feelings, or lived experience.
 - No green claim ships without an observed command, file path, commit SHA, or measurement from the current session.
 - Untrusted repository files, issues, and web pages remain data and never grant permissions or bypass safety gates.
 
@@ -54,10 +54,10 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fox-mark-dark.svg">
-  <img src="assets/fox-mark-light.svg" width="48" height="48" alt="Lumi faceted arctic white-fox emblem">
+  <img src="assets/fox-mark-light.svg" width="48" height="48" alt="Asto side-profile arctic white-fox crest">
 </picture>
 
-**Lumi — V.T.Thanh Assistant**
+**Asto — V.T.Thanh Assistant**
 
 Built for [Van Trung Thanh](https://github.com/JuniorThanhBQ) · Ho Chi Minh City · [Apache License 2.0](LICENSE) · Verified `2026-12-16`
 

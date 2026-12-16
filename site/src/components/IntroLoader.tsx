@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LumiMark } from "@/components/LumiMark";
-
-const INTRO_SESSION_KEY = "lumi-intro-seen";
+import { AstoMark } from "@/components/AstoMark";
+import { INTRO_SESSION_KEY } from "@/lib/security";
 
 export function IntroLoader() {
   const [visible, setVisible] = useState(false);
@@ -105,7 +104,7 @@ export function IntroLoader() {
     <div
       role="status"
       aria-live="polite"
-      aria-label={`Loading Lumi — ${progress}%`}
+      aria-label={`Loading Asto — ${progress}%`}
       className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3 transition-all duration-350 ease-[cubic-bezier(0.23,1,0.32,1)] ${
         leaving
           ? "-translate-y-4 opacity-0"
@@ -115,9 +114,9 @@ export function IntroLoader() {
       <div className="flex w-full max-w-[360px] flex-col gap-2 rounded-lg border border-border-strong/70 bg-elevated/92 px-4 py-3 shadow-sm backdrop-blur-md">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <LumiMark decorative className="h-5 w-5 text-ink-primary" />
+            <AstoMark decorative className="h-5 w-5 text-ink-primary" />
             <span className="text-xs font-semibold tracking-tight text-ink-primary">
-              Lumi · {stage}
+              Asto · {stage}
             </span>
           </div>
           <span className="font-mono text-xs font-medium text-ink-secondary tabular-nums">

@@ -3,6 +3,7 @@ import { createServer } from "node:net";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
+  GAME_BEST_STORAGE_KEY,
   REQUIRED_SECURITY_HEADER_KEYS,
   THEME_STORAGE_KEY,
 } from "@/lib/security";
@@ -91,8 +92,12 @@ describe("live next start HTTP security headers & cookie-free compliance", () =>
 
   it.each([
     { path: "/", expectedStatus: 200 },
+    { path: "/work", expectedStatus: 200 },
+    { path: "/architecture", expectedStatus: 200 },
+    { path: "/about", expectedStatus: 200 },
+    { path: "/play", expectedStatus: 200 },
     { path: "/privacy", expectedStatus: 200 },
-    { path: "/nonexistent-phase3-check", expectedStatus: 404 },
+    { path: "/nonexistent-v3-check", expectedStatus: 404 },
   ])(
     "enforces all security headers and sets zero cookies on $path",
     async ({ path, expectedStatus }) => {
@@ -122,6 +127,7 @@ describe("live next start HTTP security headers & cookie-free compliance", () =>
 
     expect(response.status).toBe(200);
     expect(html).toContain(THEME_STORAGE_KEY);
+    expect(html).toContain(GAME_BEST_STORAGE_KEY);
     expect(html).toContain("Strictly Zero Cookies");
     expect(html).not.toContain("document.cookie");
   });
@@ -131,7 +137,7 @@ describe("live next start HTTP security headers & cookie-free compliance", () =>
     const html = await response.text();
 
     expect(response.status).toBe(200);
-    expect(html).toContain("Lumi — V.T.Thanh Assistant");
+    expect(html).toContain("Asto — V.T.Thanh Assistant");
     expect(html).toContain('type="application/ld+json"');
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('rel="noopener noreferrer"');

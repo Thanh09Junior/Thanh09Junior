@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LumiMark } from "@/components/LumiMark";
+import { AstoMark } from "@/components/AstoMark";
 import { HairlineRule, Reveal } from "@/components/MotionPrimitives";
 import { PixelFoxCompanion } from "@/components/PixelFox";
 import { SITE_META } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "About Lumi",
+  title: "About Asto",
   description:
-    "Persona, Arctic White-Fox brand pairing, and non-AI craft discipline behind Lumi — V.T.Thanh Assistant.",
+    "Persona, Arctic White-Fox side-profile crest, and non-AI craft discipline behind Asto — V.T.Thanh Assistant.",
   alternates: {
     canonical: "/about",
   },
@@ -18,17 +18,17 @@ const PRINCIPLES = [
   {
     title: "Arctic White Fox & Blue Fox",
     detail:
-      "Principal Van Trung Thanh (JuniorThanhBQ) carries the blue-fox motif. Lumi answers with an Arctic White Fox with cobalt-blue eyes—quiet, observant, and calibrated for high-contrast clarity.",
+      "Principal Van Trung Thanh (JuniorThanhBQ) carries the blue-fox motif. Asto answers with a sharp, side-profile Arctic White Fox with a cobalt-blue eye glint—disciplined, observant, and calibrated for high-contrast clarity.",
   },
   {
     title: "Zero AI-Generated Slop",
     detail:
-      "Every logo mark, pixel sprite, banner, and Three.js atmospheric layer is written by hand in code—never generated through image-prompt mills or generic template kits.",
+      "Every logo crest, pixel sprite, banner, Canvas game loop, and Three.js atmospheric layer is written by hand in code—never generated through image-prompt mills or generic template kits.",
   },
   {
     title: "Honest Engineering Voice",
     detail:
-      "Lumi is an AI engineering supervisor powered by Neon 4 Gemini on Google Antigravity. It never claims human consciousness or reports a check green without observed output.",
+      "Asto is an AI engineering supervisor powered by Neon 4 Gemini on Google Antigravity. He never claims human consciousness or reports a check green without observed output.",
   },
 ] as const;
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="hero-rise flex flex-col gap-5 lg:col-span-7">
               <div className="flex items-center gap-3">
-                <LumiMark decorative className="h-9 w-9" />
+                <AstoMark decorative className="h-9 w-9" />
                 <span className="font-mono text-xs font-medium text-ink-muted">
                   {SITE_META.codeName} · {SITE_META.location}
                 </span>

@@ -11,7 +11,7 @@ describe("SEO routes & structured data", () => {
     expect(result.rules).toEqual({ userAgent: "*", allow: "/" });
   });
 
-  it("generates deterministic sitemap entries for all 5 routes", () => {
+  it("generates deterministic sitemap entries for all 6 routes", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
@@ -19,8 +19,9 @@ describe("SEO routes & structured data", () => {
     expect(urls).toContain(`${SITE_URL}/work`);
     expect(urls).toContain(`${SITE_URL}/architecture`);
     expect(urls).toContain(`${SITE_URL}/about`);
+    expect(urls).toContain(`${SITE_URL}/play`);
     expect(urls).toContain(`${SITE_URL}/privacy`);
-    expect(entries).toHaveLength(5);
+    expect(entries).toHaveLength(6);
     for (const entry of entries) {
       expect(entry.lastModified).toBeInstanceOf(Date);
     }

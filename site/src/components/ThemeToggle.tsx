@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { THEME_STORAGE_KEY } from "@/lib/security";
+import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/security";
 
 type Theme = "light" | "dark";
 
-const THEME_CHANGE_EVENT = "lumi-theme-change";
+const THEME_CHANGE_EVENT = "asto-theme-change";
 
 function getClientTheme(): Theme {
   if (typeof document === "undefined") return "light";
@@ -25,7 +25,9 @@ function subscribeTheme(onStoreChange: () => void): () => void {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const handleMedia = () => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      const saved =
+        localStorage.getItem(THEME_STORAGE_KEY) ||
+        localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
       if (saved !== "light" && saved !== "dark") {
         document.documentElement.dataset.theme = media.matches
           ? "dark"

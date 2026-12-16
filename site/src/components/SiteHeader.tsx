@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LumiMark } from "@/components/LumiMark";
+import { AstoMark } from "@/components/AstoMark";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/work", label: "Work" },
   { href: "/architecture", label: "Architecture" },
   { href: "/about", label: "About" },
+  { href: "/play", label: "Play" },
 ] as const;
 
 export function SiteHeader() {
@@ -43,11 +44,11 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
           className="btn-tactile inline-flex min-h-11 items-center gap-2.5 text-base font-semibold tracking-tight text-ink-primary hover:text-accent"
         >
-          <LumiMark decorative className="h-7 w-7 shrink-0" />
-          <span>Lumi</span>
+          <AstoMark decorative className="h-7 w-7 shrink-0" />
+          <span>Asto</span>
         </Link>
 
-        {/* Desktop navigation — 4 distinct routed pages */}
+        {/* Desktop navigation — 5 distinct routed pages */}
         <div className="hidden items-center gap-7 sm:flex">
           <nav aria-label="Primary" className="flex items-center gap-1">
             {NAV_LINKS.map((item) => {

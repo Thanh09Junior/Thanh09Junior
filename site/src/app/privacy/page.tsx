@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HairlineRule, Reveal } from "@/components/MotionPrimitives";
-import { THEME_STORAGE_KEY } from "@/lib/security";
+import {
+  GAME_BEST_STORAGE_KEY,
+  INTRO_SESSION_KEY,
+  THEME_STORAGE_KEY,
+} from "@/lib/security";
 
 export const metadata: Metadata = {
   title: "Privacy & Cookie-Free Notice",
   description:
-    "Strictly zero-cookie privacy disclosure for Lumi — V.T.Thanh Assistant (GDPR, ePrivacy, and CCPA transparency).",
+    "Strictly zero-cookie privacy disclosure for Asto — V.T.Thanh Assistant (GDPR, ePrivacy, and CCPA transparency).",
   alternates: {
     canonical: "/privacy",
   },
@@ -106,12 +110,13 @@ export default function PrivacyPage() {
                   Local Functional Preferences Only
                 </h2>
                 <p className="text-sm leading-relaxed text-ink-secondary">
-                  Browser storage is used strictly on-device for two functional
-                  UI conveniences and is never transmitted to any server.
+                  Browser storage is used strictly on-device for three
+                  functional conveniences and is never transmitted to any
+                  server.
                 </p>
               </div>
 
-              <dl className="grid grid-cols-1 gap-6 border-t border-hairline pt-6 sm:grid-cols-2 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <dl className="grid grid-cols-1 gap-6 border-t border-hairline pt-6 sm:grid-cols-3 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
                 <div className="flex flex-col gap-1.5">
                   <dt className="text-xs font-semibold text-ink-muted uppercase">
                     Theme Preference (localStorage)
@@ -129,12 +134,27 @@ export default function PrivacyPage() {
 
                 <div className="flex flex-col gap-1.5">
                   <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Arctic Dash Best (localStorage)
+                  </dt>
+                  <dd className="text-sm text-ink-secondary">
+                    Key{" "}
+                    <code className="font-mono text-ink-primary">
+                      {GAME_BEST_STORAGE_KEY}
+                    </code>{" "}
+                    stores your personal high score on{" "}
+                    <code className="font-mono text-ink-primary">/play</code>{" "}
+                    locally in your browser.
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
                     Intro State (sessionStorage)
                   </dt>
                   <dd className="text-sm text-ink-secondary">
                     Key{" "}
                     <code className="font-mono text-ink-primary">
-                      lumi-intro-seen
+                      {INTRO_SESSION_KEY}
                     </code>{" "}
                     ensures the readiness loader plays once per tab session and
                     clears automatically when you close the tab.

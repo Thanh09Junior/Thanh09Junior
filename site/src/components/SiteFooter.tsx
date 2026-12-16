@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LumiMark } from "@/components/LumiMark";
+import { AstoMark } from "@/components/AstoMark";
 import { PrivacyNoticeLink } from "@/components/PrivacyNoticeLink";
 import { SITE_META } from "@/lib/site-data";
 
@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="relative z-10 border-t border-hairline/80 bg-canvas/80 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-5 px-5 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <div className="flex items-center gap-3">
-          <LumiMark decorative className="h-6 w-6 shrink-0" />
+          <AstoMark decorative className="h-6 w-6 shrink-0" />
           <div className="flex flex-col gap-0.5">
             <p className="text-ink-secondary">
               <span className="font-semibold text-ink-primary">
@@ -29,6 +29,12 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5">
+          <Link
+            href="/play"
+            className="inline-flex min-h-11 items-center text-sm text-ink-muted underline-offset-4 transition-colors hover:text-ink-primary hover:underline"
+          >
+            Play
+          </Link>
           <Link
             href="/about"
             className="inline-flex min-h-11 items-center text-sm text-ink-muted underline-offset-4 transition-colors hover:text-ink-primary hover:underline"

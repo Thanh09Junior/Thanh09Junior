@@ -7,7 +7,7 @@ import { CAPABILITIES } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Operating Architecture",
   description:
-    "Six-stage AIDD supervisor loop, bounded subagent topology, and defense-in-depth safety gates for Lumi — V.T.Thanh Assistant.",
+    "Six-stage AIDD supervisor loop, bounded subagent topology, and defense-in-depth safety gates for Asto — V.T.Thanh Assistant.",
   alternates: {
     canonical: "/architecture",
   },
@@ -88,14 +88,14 @@ export default function ArchitecturePage() {
           <Reveal delayMs={110}>
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8">
               <p className="text-sm text-ink-secondary">
-                Learn more about Lumi&apos;s Arctic White-Fox identity and
+                Learn more about Asto&apos;s Arctic White-Fox identity and
                 honest AI boundaries.
               </p>
               <Link
                 href="/about"
                 className="btn-tactile inline-flex min-h-11 items-center rounded-md border border-border-strong bg-elevated/80 px-5 text-sm font-semibold text-ink-primary hover:border-accent hover:text-accent"
               >
-                Read about Lumi
+                Read about Asto
               </Link>
             </div>
           </Reveal>

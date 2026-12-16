@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 140" width="960" height="140" role="img" aria-labelledby="loop-dark-title">
-  <title id="loop-dark-title">Lumi 6-Stage Operating Loop (Dark)</title>
+  <title id="loop-dark-title">Asto 6-Stage Operating Loop (Dark)</title>
   <defs>
     <style>
       .pulse { animation: stagePulse 6s linear infinite; opacity: 0.16; }
@@ -21,10 +21,10 @@
   </defs>
 
   <!-- Outer Frame -->
-  <rect x="0.5" y="0.5" width="959" height="139" rx="6" fill="#0D1117" stroke="#263241" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="959" height="139" rx="6" fill="#090E15" stroke="#1D2838" stroke-width="1"/>
 
   <!-- Connecting Hairline Arrows -->
-  <g stroke="#54667B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <g stroke="#51647A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <line x1="158" y1="70" x2="177" y2="70"/><polyline points="173,66 177,70 173,74"/>
     <line x1="314" y1="70" x2="333" y2="70"/><polyline points="329,66 333,70 329,74"/>
     <line x1="470" y1="70" x2="489" y2="70"/><polyline points="485,66 489,70 485,74"/>
@@ -34,40 +34,34 @@
 
   <!-- 6 Stage Nodes -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <!-- 01 Intake -->
-    <rect x="27" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n1" x="28" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="41" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">01</tspan> Intake</text>
-    <text x="41" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Scope</text>
+    <rect x="27" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n1" x="28" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="41" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">01</tspan> Intake</text>
+    <text x="41" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Scope</text>
 
-    <!-- 02 Plan -->
-    <rect x="183" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n2" x="184" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="197" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">02</tspan> Plan</text>
-    <text x="197" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Spec</text>
+    <rect x="183" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n2" x="184" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="197" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">02</tspan> Plan</text>
+    <text x="197" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Spec</text>
 
-    <!-- 03 Build -->
-    <rect x="339" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n3" x="340" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="353" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">03</tspan> Build</text>
-    <text x="353" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Delegate</text>
+    <rect x="339" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n3" x="340" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="353" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">03</tspan> Build</text>
+    <text x="353" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Delegate</text>
 
-    <!-- 04 Verify -->
-    <rect x="495" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n4" x="496" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="509" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">04</tspan> Verify</text>
-    <text x="509" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Prove</text>
+    <rect x="495" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n4" x="496" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="509" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">04</tspan> Verify</text>
+    <text x="509" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Prove</text>
 
-    <!-- 05 Review -->
-    <rect x="651" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n5" x="652" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="665" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">05</tspan> Review</text>
-    <text x="665" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Audit</text>
+    <rect x="651" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n5" x="652" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="665" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">05</tspan> Review</text>
+    <text x="665" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Audit</text>
 
-    <!-- 06 Report -->
-    <rect x="807" y="26" width="126" height="88" rx="4" fill="#121821" stroke="#263241" stroke-width="1"/>
-    <rect class="pulse n6" x="808" y="27" width="124" height="3" rx="1" fill="#E5A952"/>
-    <text x="821" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#E5A952">06</tspan> Report</text>
-    <text x="821" y="88" font-size="13" font-weight="400" fill="#9AA8B8">Ledger</text>
+    <rect x="807" y="26" width="126" height="88" rx="4" fill="#111823" stroke="#1D2838" stroke-width="1"/>
+    <rect class="pulse n6" x="808" y="27" width="124" height="3" rx="1" fill="#60A5FA"/>
+    <text x="821" y="64" font-size="14" font-weight="700" fill="#F1F5F9"><tspan fill="#60A5FA">06</tspan> Report</text>
+    <text x="821" y="88" font-size="13" font-weight="400" fill="#9FB0C4">Ledger</text>
   </g>
 </svg>

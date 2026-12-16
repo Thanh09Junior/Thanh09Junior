@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="banner-dark-title">
-  <title id="banner-dark-title">Lumi — V.T.Thanh Assistant (Dark Banner)</title>
+  <title id="banner-dark-title">Asto — V.T.Thanh Assistant (Dark Banner)</title>
   <defs>
     <clipPath id="rule-clip-dark">
       <rect x="84" y="202" width="686" height="4"/>
     </clipPath>
     <linearGradient id="shimmer-grad-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7AB8F5" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#7AB8F5" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#7AB8F5" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
     </linearGradient>
     <style>
       .shimmer { animation: frostSlide 6s ease-in-out infinite; }
@@ -19,7 +19,7 @@
         100% { transform: translateX(720px); opacity: 0; }
       }
       @keyframes irisBeat {
-        0%, 100% { opacity: 0.75; }
+        0%, 100% { opacity: 0.78; }
         50% { opacity: 1; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -29,11 +29,11 @@
   </defs>
 
   <!-- Canvas & Structural Outer Frame -->
-  <rect x="0.5" y="0.5" width="1199" height="299" rx="6" fill="#0D1117" stroke="#263241" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="6" fill="#090E15" stroke="#1D2838" stroke-width="1"/>
 
   <!-- Subtle Architectural Hairline Grid -->
-  <line x1="830" y1="24" x2="830" y2="276" stroke="#263241" stroke-width="1"/>
-  <line x1="84" y1="204" x2="770" y2="204" stroke="#263241" stroke-width="1"/>
+  <line x1="830" y1="24" x2="830" y2="276" stroke="#1D2838" stroke-width="1"/>
+  <line x1="84" y1="204" x2="770" y2="204" stroke="#1D2838" stroke-width="1"/>
   <g clip-path="url(#rule-clip-dark)">
     <rect class="shimmer" x="84" y="203" width="160" height="2" fill="url(#shimmer-grad-dark)"/>
   </g>
@@ -41,39 +41,26 @@
   <!-- Left / Center-Left Typography -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="84" y="122" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#F1F5F9">
-      <tspan>Lumi</tspan><tspan dx="14" font-size="24" font-weight="500" letter-spacing="-0.2" fill="#9AA8B8">— V.T.Thanh Assistant</tspan>
+      <tspan>Asto</tspan><tspan dx="14" font-size="24" font-weight="500" letter-spacing="-0.2" fill="#9FB0C4">— V.T.Thanh Assistant</tspan>
     </text>
-    <text x="84" y="166" font-size="18" font-weight="400" fill="#9AA8B8">Personal AI engineering supervisor · Neon 4 Gemini on Google Antigravity</text>
-    <text x="84" y="242" font-size="14" font-weight="400" fill="#8393A5">Built for Van Trung Thanh (JuniorThanhBQ) · Ho Chi Minh City</text>
+    <text x="84" y="166" font-size="18" font-weight="400" fill="#9FB0C4">Personal AI engineering supervisor · Neon 4 Gemini on Google Antigravity</text>
+    <text x="84" y="242" font-size="14" font-weight="400" fill="#8496AB">Built for Van Trung Thanh (JuniorThanhBQ) · Ho Chi Minh City · VTTA-01</text>
   </g>
 
-  <!-- Right Focal Zone: Crosshair Axes + Faceted Arctic White-Fox Emblem -->
-  <g stroke="#263241" stroke-width="1" fill="none">
+  <!-- Right Focal Zone: Crosshair Axes + Side-Profile Arctic White-Fox Crest -->
+  <g stroke="#1D2838" stroke-width="1" fill="none">
     <line x1="1015" y1="28" x2="1015" y2="272"/>
     <line x1="875" y1="150" x2="1155" y2="150"/>
     <circle cx="1015" cy="150" r="102"/>
   </g>
 
-  <g transform="translate(920, 55) scale(1.5833)" stroke-linejoin="round" stroke-linecap="round">
-    <polygon points="22,14 35,42 24,52" fill="#F1F5F9" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="22,14 44,30 35,42" fill="#9AA8B8" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="98,14 85,42 96,52" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="98,14 76,30 85,42" fill="#9AA8B8" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="60,26 60,56 40,54 44,30" fill="#F1F5F9" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="60,26 76,30 80,54 60,56" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="44,30 40,54 36,70 16,66 24,52 35,42" fill="#F1F5F9" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="76,30 85,42 96,52 104,66 84,70 80,54" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="40,54 60,56 50,84 36,70" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="80,54 84,70 70,84 60,56" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="16,66 36,70 50,84 60,106 32,86" fill="#F1F5F9" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="104,66 88,86 60,106 70,84 84,70" fill="#CBD5E1" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="60,56 70,84 60,88 50,84" fill="#F1F5F9" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="50,84 60,88 70,84 60,106" fill="#9AA8B8" stroke="#263241" stroke-width="0.7"/>
-    <polygon points="22,14 44,30 60,26 76,30 98,14 96,52 104,66 88,86 60,106 32,86 16,66 24,52" fill="none" stroke="#F1F5F9" stroke-width="0.7"/>
-    <polygon points="39,61 48,61 52,66 43,66" fill="#0B0F14"/>
-    <polygon points="81,61 72,61 68,66 77,66" fill="#0B0F14"/>
-    <circle class="iris-pulse" cx="45.5" cy="63.5" r="1.6" fill="#E5A952"/>
-    <circle class="iris-pulse" cx="74.5" cy="63.5" r="1.6" fill="#E5A952"/>
-    <polygon points="53,85 60,83 67,85 60,94" fill="#0B0F14"/>
+  <g transform="translate(925, 60) scale(2.8125)" fill="none">
+    <path d="M25 21L36 9L38 18Z" fill="#CBD5E1" stroke="#E2E8F0" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M7 34L23 23L32 18L47 7L46 23C53 29 56 38 52 50L39 57C39 48 35 43 27 42L18 40L7 34Z" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M36 19L44.5 11.5L43.5 22Z" fill="#CBD5E1"/>
+    <path d="M31 35C40 34 47 39 51.5 49.5L39 57C39 48 35 43 27 42Z" fill="#CBD5E1" opacity="0.92"/>
+    <path d="M28 36C36 35 43 39 47.5 47.5" stroke="#090E15" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+    <path d="M7 34L12.5 31L12.5 36.6Z" fill="#090E15"/>
+    <path class="iris-pulse" d="M21.5 29.6L26.2 27.2L28.8 29.8L24.2 31.8Z" fill="#60A5FA"/>
   </g>
 </svg>

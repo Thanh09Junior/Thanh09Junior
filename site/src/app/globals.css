@@ -118,6 +118,19 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
@@ -173,7 +186,7 @@ button:focus-visible {
 }
 
 /* Route transition entrance */
-@keyframes lumi-page-enter {
+@keyframes asto-page-enter {
   from {
     opacity: 0.88;
     transform: translateY(8px);
@@ -185,11 +198,11 @@ button:focus-visible {
 }
 
 .page-enter {
-  animation: lumi-page-enter 260ms var(--ease-out) both;
+  animation: asto-page-enter 260ms var(--ease-out) both;
 }
 
 /* Orchestrated hero stagger */
-@keyframes lumi-rise {
+@keyframes asto-rise {
   from {
     transform: translateY(10px);
   }
@@ -199,11 +212,11 @@ button:focus-visible {
 }
 
 .hero-rise {
-  animation: lumi-rise 320ms var(--ease-out) both;
+  animation: asto-rise 320ms var(--ease-out) both;
 }
 
 .hero-rise-delay {
-  animation: lumi-rise 340ms var(--ease-out) 75ms both;
+  animation: asto-rise 340ms var(--ease-out) 75ms both;
 }
 
 /* Blue-eyed Pixel Fox living animations (GPU-composited) */

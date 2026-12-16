@@ -1,14 +1,17 @@
 import { createHash } from "node:crypto";
 
-export const THEME_STORAGE_KEY = "lumi-theme";
+export const THEME_STORAGE_KEY = "asto-theme";
+export const LEGACY_THEME_STORAGE_KEY = "lumi-theme";
+export const GAME_BEST_STORAGE_KEY = "asto-dash-best";
+export const INTRO_SESSION_KEY = "asto-intro-seen";
 
 /**
  * Minimal, deterministic zero-FOUT theme initializer executed before first paint.
- * Reads only the strictly functional `lumi-theme` localStorage preference (zero cookies,
- * zero network calls, zero user-input interpolation).
+ * Reads only the strictly functional `asto-theme` localStorage preference (with
+ * legacy fallback from `lumi-theme`, zero cookies, zero network calls, zero interpolation).
  */
 export const THEME_INIT_SCRIPT =
-  "(function(){try{var k='lumi-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();";
+  "(function(){try{var s=localStorage.getItem('asto-theme')||localStorage.getItem('lumi-theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();";
 
 export function computeScriptSha256(script: string): string {
   const hash = createHash("sha256").update(script, "utf8").digest("base64");

@@ -3,12 +3,12 @@ export const SITE_URL =
   "https://thanh09junior.vercel.app";
 
 export const SITE_META = {
-  name: "Lumi",
-  fullTitle: "Lumi — V.T.Thanh Assistant | Personal AI Engineering Supervisor",
-  designation: "Lumi — V.T.Thanh Assistant",
+  name: "Asto",
+  fullTitle: "Asto — V.T.Thanh Assistant | Personal AI Engineering Supervisor",
+  designation: "Asto — V.T.Thanh Assistant",
   codeName: "VTTA-01",
   description:
-    "Lumi (VTTA-01) is the personal AI engineering supervisor for Van Trung Thanh (JuniorThanhBQ), powered by Neon 4 Gemini on Google Antigravity.",
+    "Asto (VTTA-01) is the personal AI engineering supervisor for Van Trung Thanh (JuniorThanhBQ), powered by Neon 4 Gemini on Google Antigravity.",
   githubUrl: "https://github.com/Thanh09Junior/Thanh09Junior",
   principalName: "Van Trung Thanh",
   principalHandle: "JuniorThanhBQ",
@@ -32,7 +32,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
     id: "intake",
     index: "01",
     name: "Intake",
-    owner: "Lumi (Supervisor)",
+    owner: "Asto (Supervisor)",
     contract:
       "Define the target outcome, active mode (AUTONOMOUS or HITL), file scope, and concrete acceptance criteria before touching code.",
     exitRule:
@@ -44,7 +44,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
     id: "plan",
     index: "02",
     name: "Plan",
-    owner: "Lumi + vtthanh-researcher-architect",
+    owner: "Asto + vtthanh-researcher-architect",
     contract:
       "Trace dependencies, select minimal architecture changes, and partition non-overlapping file ownership for bounded execution.",
     exitRule:
@@ -56,7 +56,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
     id: "build",
     index: "03",
     name: "Build",
-    owner: "Lumi + vtthanh-implementer-executor",
+    owner: "Asto + vtthanh-implementer-executor",
     contract:
       "Implement scoped edits with clean TypeScript, strict CSP/security defaults, and zero unrequested refactors.",
     exitRule:
@@ -68,7 +68,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
     id: "verify",
     index: "04",
     name: "Verify",
-    owner: "Lumi (Supervisor)",
+    owner: "Asto (Supervisor)",
     contract:
       "Execute lint, typecheck, unit tests, production build, and live HTTP header/cookie checks against the actual artifact.",
     exitRule:
@@ -92,7 +92,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
     id: "report",
     index: "06",
     name: "Report",
-    owner: "Lumi (Supervisor)",
+    owner: "Asto (Supervisor)",
     contract:
       "Deliver a concise, evidence-backed summary of changed files, observed check results, review disposition, and validated handoff state.",
     exitRule:
@@ -213,7 +213,7 @@ export function buildJsonLdGraph(siteUrl: string = SITE_URL) {
       },
       {
         "@type": "SoftwareApplication",
-        "@id": `${normalizedUrl}/#lumi`,
+        "@id": `${normalizedUrl}/#asto`,
         name: SITE_META.designation,
         alternateName: [SITE_META.name, SITE_META.codeName],
         applicationCategory: "DeveloperApplication",

@@ -9,6 +9,7 @@ import { IntroLoader } from "@/components/IntroLoader";
 import { PageTransitionShell } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/security";
 import { SITE_META, SITE_URL } from "@/lib/site-data";
 import "./globals.css";
@@ -80,11 +81,12 @@ export default function RootLayout({
     >
       <head>
         <script
-          id="lumi-theme-init"
+          id="asto-theme-init"
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
       </head>
       <body className="relative flex min-h-full flex-col bg-canvas text-ink-primary">
+        <SmoothScrollProvider />
         <ArcticAtmosphere />
         <IntroLoader />
         <a

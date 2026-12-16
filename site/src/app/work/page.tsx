@@ -6,7 +6,7 @@ import { VERIFIED_WORK } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Verified Work",
   description:
-    "Observed deliverables and production engineering audits shipped by Lumi — V.T.Thanh Assistant.",
+    "Observed deliverables and production engineering audits shipped by Asto — V.T.Thanh Assistant.",
   alternates: {
     canonical: "/work",
   },

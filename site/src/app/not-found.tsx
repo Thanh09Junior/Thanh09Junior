@@ -16,13 +16,13 @@ export default function NotFound() {
       </h1>
       <p className="max-w-[52ch] text-base leading-relaxed text-ink-secondary">
         The requested route does not exist on this site. Return to the main page
-        to inspect Lumi&apos;s operating architecture and verified work.
+        to inspect Asto&apos;s operating architecture and verified work.
       </p>
       <Link
         href="/"
         className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-on transition-opacity duration-180 hover:opacity-90"
       >
-        Return to Lumi
+        Return to Asto
       </Link>
     </main>
   );

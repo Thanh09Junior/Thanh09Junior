@@ -241,7 +241,7 @@ export function ArcticAtmosphere() {
         // Render initial frame immediately & notify IntroLoader
         renderFrame(0.016);
         setWebglActive(true);
-        window.dispatchEvent(new CustomEvent("lumi:atmosphere-ready"));
+        window.dispatchEvent(new CustomEvent("asto:atmosphere-ready"));
 
         if (!reducedMotion) {
           const tick = (now: number) => {
@@ -277,7 +277,7 @@ export function ArcticAtmosphere() {
         };
       } catch {
         // Graceful CSS atmospheric fallback if WebGL is unavailable
-        window.dispatchEvent(new CustomEvent("lumi:atmosphere-ready"));
+        window.dispatchEvent(new CustomEvent("asto:atmosphere-ready"));
       }
     };
 

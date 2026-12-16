@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>Lumi — Arctic White-Fox logo mark (Light)</title>
-  <path d="M12 10L24 22H40L52 10L55 32L32 54L9 32L12 10Z" fill="#ffffff" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M12 10L20 26L9 32L12 10Z" fill="#e6eef7" opacity="0.9"/>
-  <path d="M52 10L44 26L55 32L52 10Z" fill="#e6eef7" opacity="0.9"/>
-  <path d="M24 22L32 42L40 22" stroke="#334155" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
-  <circle cx="24.5" cy="31.5" r="2.6" fill="#1d63d6"/>
-  <circle cx="39.5" cy="31.5" r="2.6" fill="#1d63d6"/>
-  <path d="M32 45L28.5 41.5H35.5L32 45Z" fill="#121820"/>
+  <title>Asto — Arctic White-Fox side-profile crest (Light)</title>
+  <path d="M25 21L36 9L38 18Z" fill="#e6eef7" stroke="#334155" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M7 34L23 23L32 18L47 7L46 23C53 29 56 38 52 50L39 57C39 48 35 43 27 42L18 40L7 34Z" fill="#ffffff" stroke="#334155" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M36 19L44.5 11.5L43.5 22Z" fill="#e6eef7"/>
+  <path d="M31 35C40 34 47 39 51.5 49.5L39 57C39 48 35 43 27 42Z" fill="#e6eef7" opacity="0.92"/>
+  <path d="M28 36C36 35 43 39 47.5 47.5" stroke="#334155" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+  <path d="M7 34L12.5 31L12.5 36.6Z" fill="#121820"/>
+  <path d="M21.5 29.6L26.2 27.2L28.8 29.8L24.2 31.8Z" fill="#1d63d6"/>
 </svg>
