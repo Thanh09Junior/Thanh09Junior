@@ -242,9 +242,17 @@ export default function PrivacyPage() {
                       >
                         chosic.com/free-music/all/
                       </a>
-                      . All 4 MP3 files are self-hosted unmodified with opt-in
-                      playback (<code className="font-mono">preload=&quot;none&quot;</code>)
-                      and zero third-party streaming beacons.
+                      . All 4 MP3 files are self-hosted strictly{" "}
+                      <strong>unmodified</strong> (preserving{" "}
+                      <code className="font-mono">CC BY-ND 3.0</code>{" "}
+                      no-derivatives compliance for <em>Ethereal</em>) with
+                      opt-in playback (
+                      <code className="font-mono">preload=&quot;none&quot;</code>
+                      ) and zero third-party streaming beacons. Third-party
+                      audio files remain governed solely by their respective
+                      Creative Commons licenses and are{" "}
+                      <strong>excluded</strong> from the repository&apos;s
+                      Apache-2.0 grant.
                     </p>
                   </dd>
                 </div>
@@ -275,9 +283,12 @@ export default function PrivacyPage() {
 
                 <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
                   <dt className="text-xs font-semibold text-ink-muted uppercase">
-                    Creative, 3D &amp; Motion Libraries (MIT License) + Utility Icons
+                    Open-Source Framework, 3D &amp; Motion Libraries (MIT License) + Utility Icons
                   </dt>
                   <dd className="text-sm leading-relaxed text-ink-secondary">
+                    Built with MIT-licensed open-source packages including{" "}
+                    <strong>Next.js</strong>, <strong>React</strong>,{" "}
+                    <strong>Tailwind CSS</strong>,{" "}
                     <a
                       href="https://threejs.org/"
                       target="_blank"
@@ -286,7 +297,7 @@ export default function PrivacyPage() {
                     >
                       Three.js
                     </a>{" "}
-                    (MIT — powers{" "}
+                    (powers{" "}
                     <code className="font-mono text-ink-primary">
                       ArcticAtmosphere
                     </code>{" "}
@@ -294,7 +305,7 @@ export default function PrivacyPage() {
                     <code className="font-mono text-ink-primary">
                       Asto3DCompanion
                     </code>
-                    ) and{" "}
+                    ), and{" "}
                     <a
                       href="https://lenis.darkroom.engineering/"
                       target="_blank"
@@ -303,7 +314,7 @@ export default function PrivacyPage() {
                     >
                       Lenis
                     </a>{" "}
-                    (MIT — powers{" "}
+                    (powers{" "}
                     <code className="font-mono text-ink-primary">
                       SmoothScrollProvider
                     </code>
@@ -363,6 +374,43 @@ export default function PrivacyPage() {
                       className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
                     >
                       Apache License 2.0
+                    </a>{" "}
+                    on an &ldquo;AS IS&rdquo; basis without warranty.
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1.5 border-t border-hairline/70 pt-5">
+                  <dt className="text-xs font-semibold text-ink-muted uppercase">
+                    Disclaimers, Trademarks &amp; Attribution / Removal Requests
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-ink-secondary">
+                    This site is a personal, non-commercial engineering
+                    portfolio for Van Trung Thanh (
+                    <code className="font-mono text-ink-primary">
+                      JuniorThanhBQ
+                    </code>
+                    ). It is not affiliated with or endorsed by Google, Vercel,
+                    GitHub, Chosic, or Pexels; all third-party trademarks belong
+                    to their respective owners. Asto is transparently disclosed as
+                    an AI engineering assistant tool, not a human entity. If you
+                    are a rights holder requesting an attribution update or
+                    prompt asset removal, please open an issue at{" "}
+                    <a
+                      href="https://github.com/Thanh09Junior/Thanh09Junior/issues"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      Thanh09Junior/issues
+                    </a>{" "}
+                    or contact{" "}
+                    <a
+                      href="https://github.com/JuniorThanhBQ"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link underline decoration-link/50 underline-offset-4 hover:decoration-link"
+                    >
+                      github.com/JuniorThanhBQ
                     </a>
                     .
                   </dd>

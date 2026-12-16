@@ -25,7 +25,8 @@ export interface Asto3DModalProps {
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
-function getMoodLabel(pats: number): string {
+function getMoodLabel(pats: number, resting: boolean): string {
+  if (resting) return "Resting";
   if (pats === 0) return "Observing";
   if (pats <= 3) return "Content";
   if (pats <= 8) return "Delighted";
@@ -33,10 +34,11 @@ function getMoodLabel(pats: number): string {
 }
 
 /**
- * Minimalist Awwwards-style 3D Asto Studio Modal.
+ * Wide cinematic responsive 3D Asto Studio Modal (widescreen studio framing).
+ * - Responsive viewport (`w-[min(94vw,1120px)] h-[min(86dvh,720px)]`) with zero clipping
  * - Focus-trapped dialog with Escape, backdrop click, and Close button dismissal
  * - Pauses Lenis smooth scroll & locks body scroll while open
- * - Live Pet Counter + Mood status + accessible "Pet Asto" and "Reset View" buttons
+ * - Live Pet Counter + Mood status + accessible "Pet Asto", "Hop", "Rest/Wake", and "Reset View" controls
  */
 export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -44,6 +46,8 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
   const onCloseRef = useRef(onClose);
   const [petCount, setPetCount] = useState(0);
   const [petSignal, setPetSignal] = useState(0);
+  const [hopSignal, setHopSignal] = useState(0);
+  const [resting, setResting] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
 
   useEffect(() => {
@@ -51,12 +55,23 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
   }, [onClose]);
 
   const handlePetButton = useCallback(() => {
+    setResting(false);
     setPetCount((c) => c + 1);
     setPetSignal((s) => s + 1);
   }, []);
 
   const handleCanvasHeadPat = useCallback(() => {
+    setResting(false);
     setPetCount((c) => c + 1);
+  }, []);
+
+  const handleHopButton = useCallback(() => {
+    setResting(false);
+    setHopSignal((s) => s + 1);
+  }, []);
+
+  const handleToggleRest = useCallback(() => {
+    setResting((prev) => !prev);
   }, []);
 
   const handleResetView = useCallback(() => {
@@ -123,11 +138,11 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
 
   if (!open || typeof document === "undefined") return null;
 
-  const mood = getMoodLabel(petCount);
+  const mood = getMoodLabel(petCount, resting);
 
   return createPortal(
     <div
-      className="asto-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-canvas/78 p-4 backdrop-blur-md sm:p-6"
+      className="asto-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-canvas/82 p-3 backdrop-blur-md sm:p-5 lg:p-8"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -137,17 +152,17 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="asto-3d-modal-title"
-        className="asto-modal-panel relative flex w-full max-w-[780px] flex-col overflow-hidden rounded-2xl border border-border-strong/80 bg-elevated/96 shadow-lg"
+        className="asto-modal-panel relative flex h-[min(88dvh,740px)] w-[min(94vw,1120px)] flex-col overflow-hidden rounded-2xl border border-border-strong/80 bg-elevated/96 shadow-xl"
       >
-        {/* Top studio header */}
-        <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-6">
-          <div className="flex flex-col gap-0.5">
+        {/* Top widescreen studio header */}
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-hairline px-5 py-3.5 sm:px-7">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <span className="font-mono text-[11px] font-medium text-accent uppercase">
-              VTTA-01 · 3D Studio Companion
+              VTTA-01 · 3D Cinema Studio
             </span>
             <h2
               id="asto-3d-modal-title"
-              className="text-lg font-semibold tracking-tight text-ink-primary"
+              className="truncate text-base font-semibold tracking-tight text-ink-primary sm:text-lg"
             >
               Asto — Interactive Arctic White Fox
             </h2>
@@ -177,10 +192,28 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
           </button>
         </div>
 
-        {/* Interactive 3D Three.js viewport */}
-        <div className="relative h-[360px] w-full bg-surface/65 sm:h-[440px]">
-          {/* Subtle HUD telemetry badges */}
-          <div className="pointer-events-none absolute top-4 left-4 z-10 flex flex-wrap items-center gap-2">
+        {/* Panoramic responsive Three.js stage */}
+        <div className="relative min-h-0 flex-1 w-full bg-surface/60">
+          {/* Subtle cinema viewfinder corner accents */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 left-4 z-10 h-4 w-4 border-t border-l border-border-strong/60"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 right-4 z-10 h-4 w-4 border-t border-r border-border-strong/60"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-4 left-4 z-10 h-4 w-4 border-b border-l border-border-strong/60"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 bottom-4 z-10 h-4 w-4 border-r border-b border-border-strong/60"
+          />
+
+          {/* Telemetry HUD badges */}
+          <div className="pointer-events-none absolute top-5 left-6 z-10 flex flex-wrap items-center gap-2">
             <span
               aria-live="polite"
               className="rounded-full border border-hairline/90 bg-elevated/88 px-3 py-1 font-mono text-[11px] font-medium text-ink-primary backdrop-blur-xs"
@@ -197,19 +230,21 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
 
           <Asto3DCompanion
             petSignal={petSignal}
+            hopSignal={hopSignal}
+            resting={resting}
             resetSignal={resetSignal}
             onHeadPat={handleCanvasHeadPat}
           />
         </div>
 
-        {/* Studio controls footer */}
-        <div className="flex flex-col justify-between gap-3 border-t border-hairline px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        {/* Sleek responsive cinema control bar */}
+        <div className="flex shrink-0 flex-col justify-between gap-3 border-t border-hairline px-5 py-3.5 md:flex-row md:items-center sm:px-7">
           <p className="text-xs text-ink-secondary">
             Click or rub Asto&apos;s head to pet · Drag anywhere to orbit
             360&deg;.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handlePetButton}
@@ -219,8 +254,23 @@ export function Asto3DModal({ open, onClose, triggerRef }: Asto3DModalProps) {
             </button>
             <button
               type="button"
-              onClick={handleResetView}
+              onClick={handleHopButton}
               className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-surface/75 px-4 text-xs font-semibold text-ink-primary hover:border-accent hover:text-accent cursor-pointer"
+            >
+              Hop
+            </button>
+            <button
+              type="button"
+              onClick={handleToggleRest}
+              aria-pressed={resting}
+              className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-surface/75 px-4 text-xs font-semibold text-ink-primary hover:border-accent hover:text-accent cursor-pointer"
+            >
+              {resting ? "Wake" : "Rest"}
+            </button>
+            <button
+              type="button"
+              onClick={handleResetView}
+              className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md border border-hairline bg-elevated px-4 text-xs font-semibold text-ink-secondary hover:border-border-strong hover:text-ink-primary cursor-pointer"
             >
               Reset View
             </button>
