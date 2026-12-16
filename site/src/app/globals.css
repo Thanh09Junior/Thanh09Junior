@@ -250,6 +250,32 @@ button:focus-visible {
   animation: fox-tail 3.2s ease-in-out infinite;
 }
 
+/* Awwwards-style Lo-Fi equalizer bars (GPU-composited scaleY) */
+@keyframes eq-dance {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-dance 0.82s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eq-dance 0.64s ease-in-out 0.16s infinite;
+}
+
+.eq-bar-3 {
+  animation: eq-dance 0.94s ease-in-out 0.28s infinite;
+}
+
+.eq-bar-4 {
+  animation: eq-dance 0.72s ease-in-out 0.08s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

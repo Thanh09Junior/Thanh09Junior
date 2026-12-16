@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import { ArcticAtmosphere } from "@/components/ArcticAtmosphere";
 import { IntroLoader } from "@/components/IntroLoader";
+import { LofiSoundPanel } from "@/components/LofiSoundPanel";
 import { PageTransitionShell } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -98,6 +99,7 @@ export default function RootLayout({
         <SiteHeader />
         <PageTransitionShell>{children}</PageTransitionShell>
         <SiteFooter />
+        <LofiSoundPanel />
       </body>
     </html>
   );

@@ -7,9 +7,10 @@ type GameStatus = "idle" | "playing" | "gameover";
 
 interface Obstacle {
   x: number;
+  y: number;
   w: number;
   h: number;
-  kind: "shard" | "slop";
+  kind: "shard" | "twin-shard" | "slop" | "drone";
 }
 
 interface Crystal {
@@ -18,6 +19,7 @@ interface Crystal {
   size: number;
   collected: boolean;
   bobOffset: number;
+  overdrive: boolean;
 }
 
 interface SnowParticle {
@@ -33,6 +35,89 @@ interface FloatingText {
   y: number;
   text: string;
   life: number;
+}
+
+interface LevelConfig {
+  level: number;
+  name: string;
+  minScore: number;
+  baseSpeed: number;
+  spawnBase: number;
+  hasDrones: boolean;
+  hasTwinShards: boolean;
+  hasAurora: boolean;
+  polarInvert: boolean;
+  crystalPoints: number;
+}
+
+const LEVELS: readonly LevelConfig[] = [
+  {
+    level: 1,
+    name: "Glacial Drift",
+    minScore: 0,
+    baseSpeed: 315,
+    spawnBase: 1.38,
+    hasDrones: false,
+    hasTwinShards: false,
+    hasAurora: false,
+    polarInvert: false,
+    crystalPoints: 25,
+  },
+  {
+    level: 2,
+    name: "Frost Ridge",
+    minScore: 250,
+    baseSpeed: 385,
+    spawnBase: 1.18,
+    hasDrones: true,
+    hasTwinShards: false,
+    hasAurora: false,
+    polarInvert: false,
+    crystalPoints: 30,
+  },
+  {
+    level: 3,
+    name: "Aurora Storm",
+    minScore: 600,
+    baseSpeed: 455,
+    spawnBase: 1.02,
+    hasDrones: true,
+    hasTwinShards: true,
+    hasAurora: true,
+    polarInvert: false,
+    crystalPoints: 35,
+  },
+  {
+    level: 4,
+    name: "Polar Nightfall",
+    minScore: 1100,
+    baseSpeed: 525,
+    spawnBase: 0.9,
+    hasDrones: true,
+    hasTwinShards: true,
+    hasAurora: true,
+    polarInvert: true,
+    crystalPoints: 40,
+  },
+  {
+    level: 5,
+    name: "Apex Tundra",
+    minScore: 1800,
+    baseSpeed: 595,
+    spawnBase: 0.8,
+    hasDrones: true,
+    hasTwinShards: true,
+    hasAurora: true,
+    polarInvert: false,
+    crystalPoints: 50,
+  },
+];
+
+function getLevelForScore(score: number): LevelConfig {
+  for (let i = LEVELS.length - 1; i >= 0; i--) {
+    if (score >= LEVELS[i].minScore) return LEVELS[i];
+  }
+  return LEVELS[0];
 }
 
 interface ThemePalette {
@@ -52,8 +137,13 @@ interface ThemePalette {
   shardStroke: string;
   slopFill: string;
   slopAccent: string;
+  droneFill: string;
+  droneEye: string;
   crystalFill: string;
   crystalCore: string;
+  overdriveFill: string;
+  auroraA: string;
+  auroraB: string;
   hudText: string;
   hudMuted: string;
 }
@@ -75,8 +165,13 @@ const LIGHT_PALETTE: ThemePalette = {
   shardStroke: "#334155",
   slopFill: "#dc2626",
   slopAccent: "#fecaca",
+  droneFill: "#334155",
+  droneEye: "#ef4444",
   crystalFill: "#1d63d6",
   crystalCore: "#dbeafe",
+  overdriveFill: "#0284c7",
+  auroraA: "rgba(29, 99, 214, 0.14)",
+  auroraB: "rgba(14, 165, 233, 0.12)",
   hudText: "#121820",
   hudMuted: "#52606f",
 };
@@ -98,8 +193,13 @@ const DARK_PALETTE: ThemePalette = {
   shardStroke: "#93c5fd",
   slopFill: "#ef4444",
   slopAccent: "#7f1d1d",
+  droneFill: "#94a3b8",
+  droneEye: "#f87171",
   crystalFill: "#60a5fa",
   crystalCore: "#f0f9ff",
+  overdriveFill: "#38bdf8",
+  auroraA: "rgba(56, 189, 248, 0.18)",
+  auroraB: "rgba(96, 165, 250, 0.14)",
   hudText: "#f1f5f9",
   hudMuted: "#9fb0c4",
 };
@@ -110,37 +210,34 @@ const GROUND_Y = 248;
 const FOX_X = 88;
 const FOX_SCALE = 2.4;
 const FOX_SIZE = 20 * FOX_SCALE; // 48px
-const GRAVITY = 1950;
-const JUMP_VELOCITY = -650;
-const DOUBLE_JUMP_VELOCITY = -560;
-const COYOTE_TIME = 0.09;
-const BASE_SPEED = 295;
-const MAX_SPEED = 590;
 
-// 20x20 blue-eyed pixel Asto sprites (matches PixelFox.tsx aesthetic, facing right for runner)
+// Snappy Chrome-Dino-inspired jump physics + zero-latency input buffer
+const GRAVITY = 2480;
+const JUMP_VELOCITY = -730;
+const DOUBLE_JUMP_VELOCITY = -605;
+const FAST_FALL_VELOCITY = 680;
+const COYOTE_TIME = 0.095;
+const JUMP_BUFFER_TIME = 0.125;
+const MAX_SPEED = 680;
+
 type PixelRun = readonly [x: number, y: number, w: number, token: "L" | "M" | "S" | "K" | "B" | "H"];
 
 const FOX_BODY: readonly PixelRun[] = [
-  // Pointed ears
   [7, 2, 1, "S"], [14, 2, 1, "S"],
   [7, 3, 1, "S"], [8, 3, 1, "M"], [13, 3, 1, "M"], [14, 3, 1, "S"],
   [7, 4, 1, "S"], [8, 4, 2, "L"], [12, 4, 2, "L"], [14, 4, 1, "S"],
   [7, 5, 1, "M"], [8, 5, 6, "L"], [14, 5, 1, "M"],
-  // Head & snout facing right
   [6, 6, 1, "S"], [7, 6, 9, "L"], [16, 6, 1, "S"],
   [6, 7, 1, "S"], [7, 7, 10, "L"], [17, 7, 1, "S"],
   [6, 8, 1, "S"], [7, 8, 11, "L"], [18, 8, 1, "S"],
   [7, 9, 1, "S"], [8, 9, 9, "L"], [17, 9, 2, "L"], [19, 9, 1, "K"],
   [8, 10, 1, "S"], [9, 10, 8, "L"], [17, 10, 1, "M"],
-  // Expressive blue eye (right-facing profile)
   [13, 7, 1, "H"], [14, 7, 1, "K"],
   [13, 8, 1, "B"], [14, 8, 1, "B"],
-  // Torso
   [6, 11, 1, "S"], [7, 11, 8, "L"], [15, 11, 1, "M"],
   [5, 12, 1, "S"], [6, 12, 9, "L"], [15, 12, 1, "M"],
   [5, 13, 1, "S"], [6, 13, 9, "L"], [15, 13, 1, "M"],
   [6, 14, 1, "S"], [7, 14, 8, "L"], [15, 14, 1, "M"],
-  // Fluffy trailing tail on the left
   [1, 10, 2, "L"], [0, 11, 4, "L"], [4, 11, 2, "M"],
   [1, 12, 4, "L"], [2, 13, 3, "M"], [3, 14, 2, "S"],
 ];
@@ -190,30 +287,36 @@ function saveBestScore(value: number): void {
 
 export function ArcticDashGame() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  // Direct DOM refs for zero-React-re-render 60fps HUD updates (eliminates frame stutter / input lag)
+  const scoreDisplayRef = useRef<HTMLSpanElement | null>(null);
+  const levelDisplayRef = useRef<HTMLSpanElement | null>(null);
+
   const [status, setStatus] = useState<GameStatus>("idle");
-  const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
   const [combo, setCombo] = useState(1);
   const [crystalsCollected, setCrystalsCollected] = useState(0);
   const [announcement, setAnnouncement] = useState(
-    "Arctic Dash ready. Press Space, Up Arrow, W, or click the arena to start."
+    "Arctic Dash ready. Press Space, Up Arrow, W, or tap to start."
   );
 
-  // Mutable simulation state held in ref for clean 60fps loop without React re-render overhead
   const simRef = useRef({
     status: "idle" as GameStatus,
     foxY: GROUND_Y - FOX_SIZE,
     foxVy: 0,
     jumpsUsed: 0,
     coyoteTimer: 0,
-    speed: BASE_SPEED,
+    jumpBufferTimer: 0,
+    speed: LEVELS[0].baseSpeed,
     distance: 0,
     bonusScore: 0,
     best: 0,
     combo: 1,
     crystalsCount: 0,
-    spawnTimer: 1.0,
-    crystalTimer: 1.6,
+    currentLevel: 1,
+    levelBannerText: "",
+    levelBannerTimer: 0,
+    spawnTimer: 0.85,
+    crystalTimer: 1.4,
     elapsed: 0,
     peakFarOffset: 0,
     peakNearOffset: 0,
@@ -221,16 +324,16 @@ export function ArcticDashGame() {
     obstacles: [] as Obstacle[],
     crystals: [] as Crystal[],
     floats: [] as FloatingText[],
-    snow: Array.from({ length: 36 }, (_, i) => ({
-      x: ((i * 79) % WORLD_W),
-      y: ((i * 47) % (GROUND_Y - 12)),
+    snow: Array.from({ length: 38 }, (_, i) => ({
+      x: (i * 79) % WORLD_W,
+      y: (i * 47) % (GROUND_Y - 12),
       r: 1.2 + (i % 3) * 0.7,
       speed: 24 + (i % 4) * 14,
       drift: 18 + (i % 5) * 9,
     })) as SnowParticle[],
     reducedMotion: false,
     isDark: false,
-    lastHudScore: 0,
+    lastDomScore: -1,
   });
 
   const resetAndStart = useCallback(() => {
@@ -240,50 +343,77 @@ export function ArcticDashGame() {
     s.foxVy = 0;
     s.jumpsUsed = 0;
     s.coyoteTimer = COYOTE_TIME;
-    s.speed = BASE_SPEED;
+    s.jumpBufferTimer = 0;
+    s.speed = LEVELS[0].baseSpeed;
     s.distance = 0;
     s.bonusScore = 0;
     s.combo = 1;
     s.crystalsCount = 0;
-    s.spawnTimer = 0.9;
-    s.crystalTimer = 1.4;
+    s.currentLevel = 1;
+    s.levelBannerText = "LVL 1 · GLACIAL DRIFT";
+    s.levelBannerTimer = 1.4;
+    s.spawnTimer = 0.85;
+    s.crystalTimer = 1.35;
     s.obstacles = [];
     s.crystals = [];
     s.floats = [];
-    s.lastHudScore = 0;
+    s.lastDomScore = 0;
+    if (scoreDisplayRef.current) {
+      scoreDisplayRef.current.textContent = "00000";
+    }
+    if (levelDisplayRef.current) {
+      levelDisplayRef.current.textContent = "L1 · Glacial";
+    }
     setStatus("playing");
-    setScore(0);
     setCombo(1);
     setCrystalsCollected(0);
-    setAnnouncement("Run started. Jump over ice shards and red slop blocks.");
+    setAnnouncement("Run started. Level 1 Glacial Drift.");
   }, []);
 
   const triggerJump = useCallback(() => {
     const s = simRef.current;
     if (s.status === "idle" || s.status === "gameover") {
       resetAndStart();
-      // Give an immediate lively hop on start
       s.foxVy = JUMP_VELOCITY;
       s.jumpsUsed = 1;
       s.coyoteTimer = 0;
       return;
     }
 
-    const onGround = s.foxY >= GROUND_Y - FOX_SIZE - 0.5;
+    const onGround = s.foxY >= GROUND_Y - FOX_SIZE - 1;
     if (onGround || s.coyoteTimer > 0) {
       s.foxVy = JUMP_VELOCITY;
       s.jumpsUsed = 1;
       s.coyoteTimer = 0;
+      s.jumpBufferTimer = 0;
     } else if (s.jumpsUsed < 2) {
-      s.foxVy = DOUBLE_JUMP_VELOCITY;
-      s.jumpsUsed = 2;
+      // If very close to landing while falling, buffer a ground jump instead of wasting double-jump
+      const nearGroundFalling =
+        s.foxVy > 120 && GROUND_Y - FOX_SIZE - s.foxY < 26;
+      if (nearGroundFalling) {
+        s.jumpBufferTimer = JUMP_BUFFER_TIME;
+      } else {
+        s.foxVy = DOUBLE_JUMP_VELOCITY;
+        s.jumpsUsed = 2;
+        s.jumpBufferTimer = 0;
+      }
+    } else {
+      // Buffer jump for instant frame-1 takeoff on touchdown
+      s.jumpBufferTimer = JUMP_BUFFER_TIME;
     }
   }, [resetAndStart]);
 
   const cutJumpVelocity = useCallback(() => {
     const s = simRef.current;
-    if (s.status === "playing" && s.foxVy < -260) {
-      s.foxVy *= 0.62;
+    if (s.status === "playing" && s.foxVy < -280) {
+      s.foxVy *= 0.56;
+    }
+  }, []);
+
+  const triggerFastFall = useCallback(() => {
+    const s = simRef.current;
+    if (s.status === "playing" && s.foxY < GROUND_Y - FOX_SIZE - 2) {
+      s.foxVy = Math.max(s.foxVy, FAST_FALL_VELOCITY);
     }
   }, []);
 
@@ -335,6 +465,9 @@ export function ArcticDashGame() {
         if (!e.repeat) {
           triggerJump();
         }
+      } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+        e.preventDefault();
+        triggerFastFall();
       } else if (e.code === "KeyR") {
         e.preventDefault();
         resetAndStart();
@@ -347,7 +480,7 @@ export function ArcticDashGame() {
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, { passive: false });
     window.addEventListener("keyup", onKeyUp);
 
     const canvas = canvasRef.current;
@@ -406,9 +539,9 @@ export function ArcticDashGame() {
       const shift = ((offset % span) + span) % span;
       for (let x = -step; x <= WORLD_W + step * 2; x += step) {
         const idx =
-          (((Math.floor((x + shift) / step) % heights.length) +
+          ((Math.floor((x + shift) / step) % heights.length) +
             heights.length) %
-            heights.length);
+          heights.length;
         const drawX = x - (shift % step);
         context.lineTo(drawX, baseY - heights[idx]);
       }
@@ -424,10 +557,9 @@ export function ArcticDashGame() {
       rafId = window.requestAnimationFrame(frame);
       if (!canvas || !ctx) return;
 
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const dt = Math.min((now - lastTime) / 1000, 0.04);
       lastTime = now;
 
-      // Sync DPR cleanly
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const targetW = Math.round(WORLD_W * dpr);
       const targetH = Math.round(WORLD_H * dpr);
@@ -440,45 +572,109 @@ export function ArcticDashGame() {
       ctx.scale(dpr, dpr);
       ctx.imageSmoothingEnabled = false;
 
-      const palette = s.isDark ? DARK_PALETTE : LIGHT_PALETTE;
       s.elapsed += dt;
+      const liveScore = Math.floor(s.distance * 0.09 + s.bonusScore);
+      const lvl = getLevelForScore(liveScore);
 
-      // Update simulation
+      // Polar Nightfall (Level 4) flips sky polarity like Chrome Dino day/night!
+      const effectiveDark = lvl.polarInvert ? !s.isDark : s.isDark;
+      const palette = effectiveDark ? DARK_PALETTE : LIGHT_PALETTE;
+
       if (s.status === "playing") {
-        s.speed = Math.min(MAX_SPEED, BASE_SPEED + s.distance * 0.045);
+        // Level transition check
+        if (lvl.level > s.currentLevel) {
+          s.currentLevel = lvl.level;
+          s.levelBannerText = `LVL ${lvl.level} · ${lvl.name.toUpperCase()}`;
+          s.levelBannerTimer = 2.0;
+          if (levelDisplayRef.current) {
+            levelDisplayRef.current.textContent = `L${lvl.level} · ${lvl.name.split(" ")[0]}`;
+          }
+          setAnnouncement(`Level ${lvl.level} reached: ${lvl.name}.`);
+        }
+
+        if (s.levelBannerTimer > 0) {
+          s.levelBannerTimer = Math.max(0, s.levelBannerTimer - dt);
+        }
+
+        const targetSpeed = Math.min(
+          MAX_SPEED,
+          lvl.baseSpeed + (liveScore - lvl.minScore) * 0.075
+        );
+        s.speed += (targetSpeed - s.speed) * Math.min(1, dt * 3);
         s.distance += s.speed * dt;
         s.peakFarOffset += s.speed * 0.08 * dt;
         s.peakNearOffset += s.speed * 0.2 * dt;
         s.groundOffset = (s.groundOffset + s.speed * dt) % 32;
 
-        // Fox physics
+        // Fox physics with coyote time + jump input buffer
+        if (s.jumpBufferTimer > 0) {
+          s.jumpBufferTimer = Math.max(0, s.jumpBufferTimer - dt);
+        }
+
         s.foxVy += GRAVITY * dt;
         s.foxY += s.foxVy * dt;
+
         if (s.foxY >= GROUND_Y - FOX_SIZE) {
           s.foxY = GROUND_Y - FOX_SIZE;
           s.foxVy = 0;
           s.jumpsUsed = 0;
           s.coyoteTimer = COYOTE_TIME;
+
+          // Consume buffered jump immediately on touchdown (zero-delay feel!)
+          if (s.jumpBufferTimer > 0) {
+            s.foxVy = JUMP_VELOCITY;
+            s.jumpsUsed = 1;
+            s.coyoteTimer = 0;
+            s.jumpBufferTimer = 0;
+          }
         } else {
           s.coyoteTimer = Math.max(0, s.coyoteTimer - dt);
         }
 
-        // Spawn obstacles
+        // Spawn obstacles scaled by level
         s.spawnTimer -= dt;
         if (s.spawnTimer <= 0) {
-          const isSlop = Math.random() < 0.38;
-          const h = isSlop
-            ? 30 + Math.floor(Math.random() * 14)
-            : 28 + Math.floor(Math.random() * 20);
-          const w = isSlop ? 32 : 24 + Math.floor(Math.random() * 10);
-          s.obstacles.push({
-            x: WORLD_W + 24,
-            w,
-            h,
-            kind: isSlop ? "slop" : "shard",
-          });
-          const pace = (s.speed - BASE_SPEED) / (MAX_SPEED - BASE_SPEED);
-          s.spawnTimer = Math.max(0.72, 1.48 - pace * 0.56) + Math.random() * 0.45;
+          const roll = Math.random();
+          let obs: Obstacle;
+          if (lvl.hasDrones && roll < 0.28) {
+            // Flying frost drone at jumpable low or runnable high altitude
+            const highFlight = Math.random() < 0.45;
+            obs = {
+              x: WORLD_W + 24,
+              y: highFlight ? GROUND_Y - 88 : GROUND_Y - 52,
+              w: 34,
+              h: 18,
+              kind: "drone",
+            };
+          } else if (lvl.hasTwinShards && roll < 0.56) {
+            obs = {
+              x: WORLD_W + 24,
+              y: GROUND_Y - 38,
+              w: 44,
+              h: 38,
+              kind: "twin-shard",
+            };
+          } else if (roll < 0.78) {
+            const h = 30 + Math.floor(Math.random() * 14);
+            obs = {
+              x: WORLD_W + 24,
+              y: GROUND_Y - h,
+              w: 30,
+              h,
+              kind: "slop",
+            };
+          } else {
+            const h = 28 + Math.floor(Math.random() * 20);
+            obs = {
+              x: WORLD_W + 24,
+              y: GROUND_Y - h,
+              w: 24 + Math.floor(Math.random() * 8),
+              h,
+              kind: "shard",
+            };
+          }
+          s.obstacles.push(obs);
+          s.spawnTimer = lvl.spawnBase + Math.random() * 0.42;
         }
 
         // Spawn verification crystals
@@ -487,12 +683,13 @@ export function ArcticDashGame() {
           const highArc = Math.random() < 0.55;
           s.crystals.push({
             x: WORLD_W + 40,
-            y: highArc ? GROUND_Y - 108 : GROUND_Y - 62,
-            size: 10,
+            y: highArc ? GROUND_Y - 110 : GROUND_Y - 62,
+            size: lvl.level >= 5 ? 11 : 10,
             collected: false,
             bobOffset: Math.random() * Math.PI * 2,
+            overdrive: lvl.level >= 5,
           });
-          s.crystalTimer = 1.55 + Math.random() * 1.1;
+          s.crystalTimer = 1.45 + Math.random() * 1.05;
         }
 
         // Move obstacles & check forgiving AABB collision
@@ -503,16 +700,17 @@ export function ArcticDashGame() {
 
         for (let i = s.obstacles.length - 1; i >= 0; i--) {
           const obs = s.obstacles[i];
-          obs.x -= s.speed * dt;
-          if (obs.x + obs.w < -20) {
+          const extraSpeed = obs.kind === "drone" ? 1.12 : 1;
+          obs.x -= s.speed * extraSpeed * dt;
+          if (obs.x + obs.w < -24) {
             s.obstacles.splice(i, 1);
             continue;
           }
 
           const obsX = obs.x + 4;
-          const obsY = GROUND_Y - obs.h + 4;
+          const obsY = obs.y + 3;
           const obsW = obs.w - 8;
-          const obsH = obs.h - 4;
+          const obsH = obs.h - 5;
 
           if (
             foxHitX < obsX + obsW &&
@@ -521,16 +719,21 @@ export function ArcticDashGame() {
             foxHitY + foxHitH > obsY
           ) {
             s.status = "gameover";
-            const finalScore = Math.floor(s.distance * 0.08 + s.bonusScore);
+            const finalScore = Math.floor(s.distance * 0.09 + s.bonusScore);
+            if (scoreDisplayRef.current) {
+              scoreDisplayRef.current.textContent = String(finalScore).padStart(
+                5,
+                "0"
+              );
+            }
             if (finalScore > s.best) {
               s.best = finalScore;
               saveBestScore(finalScore);
               setBestScore(finalScore);
             }
-            setScore(finalScore);
             setStatus("gameover");
             setAnnouncement(
-              `Run ended. Score ${finalScore}. Best score ${s.best}. Press R or Space to run again.`
+              `Run ended at Level ${s.currentLevel}. Score ${finalScore}. Best score ${s.best}. Press R or Space to run again.`
             );
             break;
           }
@@ -552,9 +755,9 @@ export function ArcticDashGame() {
           if (!c.collected) {
             const dx = FOX_X + FOX_SIZE * 0.5 - c.x;
             const dy = s.foxY + FOX_SIZE * 0.5 - c.y;
-            if (dx * dx + dy * dy < 32 * 32) {
+            if (dx * dx + dy * dy < 33 * 33) {
               c.collected = true;
-              const pts = 25 * s.combo;
+              const pts = lvl.crystalPoints * s.combo;
               s.bonusScore += pts;
               s.crystalsCount += 1;
               s.combo = Math.min(5, s.combo + 1);
@@ -570,7 +773,6 @@ export function ArcticDashGame() {
           }
         }
 
-        // Update floating score texts
         for (let i = s.floats.length - 1; i >= 0; i--) {
           s.floats[i].y -= 28 * dt;
           s.floats[i].life -= dt;
@@ -579,21 +781,29 @@ export function ArcticDashGame() {
           }
         }
 
-        // Throttled HUD score sync
-        const liveScore = Math.floor(s.distance * 0.08 + s.bonusScore);
-        if (liveScore !== s.lastHudScore) {
-          s.lastHudScore = liveScore;
-          setScore(liveScore);
+        // Direct DOM score write (zero React re-renders during gameplay!)
+        const updatedScore = Math.floor(s.distance * 0.09 + s.bonusScore);
+        if (updatedScore !== s.lastDomScore) {
+          s.lastDomScore = updatedScore;
+          if (scoreDisplayRef.current) {
+            scoreDisplayRef.current.textContent = String(updatedScore).padStart(
+              5,
+              "0"
+            );
+          }
         }
       } else if (s.status === "idle" && !s.reducedMotion) {
         s.peakFarOffset += 8 * dt;
         s.peakNearOffset += 16 * dt;
       }
 
-      // Snow particles (gentler in reduced-motion)
-      const snowScale = s.reducedMotion ? 0.2 : 1;
+      // Snow particles (faster in Aurora Storm+)
+      const snowScale = (s.reducedMotion ? 0.2 : 1) * (lvl.level >= 3 ? 1.45 : 1);
       for (const p of s.snow) {
-        p.x -= (p.drift + (s.status === "playing" ? s.speed * 0.16 : 0)) * dt * snowScale;
+        p.x -=
+          (p.drift + (s.status === "playing" ? s.speed * 0.16 : 0)) *
+          dt *
+          snowScale;
         p.y += p.speed * dt * snowScale;
         if (p.x < 0) p.x = WORLD_W;
         if (p.y > GROUND_Y - 6) {
@@ -608,6 +818,25 @@ export function ArcticDashGame() {
       skyGrad.addColorStop(1, palette.skyBottom);
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      // 1b. Aurora ribbon (Levels 3–5)
+      if (lvl.hasAurora) {
+        const auroraGrad = ctx.createLinearGradient(0, 14, WORLD_W, 96);
+        auroraGrad.addColorStop(0, "transparent");
+        auroraGrad.addColorStop(0.35, palette.auroraA);
+        auroraGrad.addColorStop(0.68, palette.auroraB);
+        auroraGrad.addColorStop(1, "transparent");
+        ctx.fillStyle = auroraGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 42);
+        const wave = s.reducedMotion ? 0 : Math.sin(s.elapsed * 1.4) * 14;
+        ctx.quadraticCurveTo(WORLD_W * 0.35, 16 + wave, WORLD_W * 0.65, 58 - wave);
+        ctx.quadraticCurveTo(WORLD_W * 0.85, 76 + wave * 0.5, WORLD_W, 38);
+        ctx.lineTo(WORLD_W, 96);
+        ctx.lineTo(0, 96);
+        ctx.closePath();
+        ctx.fill();
+      }
 
       // 2. Parallax glacial peaks
       drawMountainRange(
@@ -630,7 +859,12 @@ export function ArcticDashGame() {
       // 3. Drifting snow
       ctx.fillStyle = palette.snow;
       for (const p of s.snow) {
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.r), Math.ceil(p.r));
+        ctx.fillRect(
+          Math.round(p.x),
+          Math.round(p.y),
+          Math.ceil(p.r),
+          Math.ceil(p.r)
+        );
       }
 
       // 4. Ground horizon
@@ -639,7 +873,6 @@ export function ArcticDashGame() {
       ctx.fillStyle = palette.groundLine;
       ctx.fillRect(0, GROUND_Y, WORLD_W, 2);
 
-      // Scrolling ground ticks
       ctx.fillStyle = palette.groundLine;
       ctx.globalAlpha = 0.35;
       for (let gx = -s.groundOffset; gx < WORLD_W; gx += 32) {
@@ -650,9 +883,11 @@ export function ArcticDashGame() {
       // 5. Verification crystals
       for (const c of s.crystals) {
         if (c.collected) continue;
-        const bob = s.reducedMotion ? 0 : Math.sin(s.elapsed * 5 + c.bobOffset) * 3.5;
+        const bob = s.reducedMotion
+          ? 0
+          : Math.sin(s.elapsed * 5 + c.bobOffset) * 3.5;
         const cy = c.y + bob;
-        ctx.fillStyle = palette.crystalFill;
+        ctx.fillStyle = c.overdrive ? palette.overdriveFill : palette.crystalFill;
         ctx.beginPath();
         ctx.moveTo(c.x, cy - c.size);
         ctx.lineTo(c.x + c.size * 0.72, cy);
@@ -665,22 +900,44 @@ export function ArcticDashGame() {
         ctx.fillRect(Math.round(c.x - 2), Math.round(cy - 3), 4, 4);
       }
 
-      // 6. Obstacles (jagged ice shards & red AI-slop glitch blocks)
+      // 6. Obstacles
       for (const obs of s.obstacles) {
-        if (obs.kind === "shard") {
+        if (obs.kind === "shard" || obs.kind === "twin-shard") {
           ctx.fillStyle = palette.shardFill;
           ctx.strokeStyle = palette.shardStroke;
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(obs.x, GROUND_Y);
-          ctx.lineTo(obs.x + obs.w * 0.42, GROUND_Y - obs.h);
-          ctx.lineTo(obs.x + obs.w * 0.72, GROUND_Y - obs.h * 0.55);
-          ctx.lineTo(obs.x + obs.w, GROUND_Y);
+          if (obs.kind === "twin-shard") {
+            ctx.lineTo(obs.x + obs.w * 0.25, GROUND_Y - obs.h);
+            ctx.lineTo(obs.x + obs.w * 0.48, GROUND_Y - obs.h * 0.35);
+            ctx.lineTo(obs.x + obs.w * 0.72, GROUND_Y - obs.h * 0.9);
+            ctx.lineTo(obs.x + obs.w, GROUND_Y);
+          } else {
+            ctx.lineTo(obs.x + obs.w * 0.42, GROUND_Y - obs.h);
+            ctx.lineTo(obs.x + obs.w * 0.72, GROUND_Y - obs.h * 0.55);
+            ctx.lineTo(obs.x + obs.w, GROUND_Y);
+          }
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
+        } else if (obs.kind === "drone") {
+          // Flying Frost Drone (Level 2+)
+          const wingY = s.reducedMotion
+            ? 0
+            : Math.sin(s.elapsed * 18 + obs.x) * 3;
+          ctx.fillStyle = palette.droneFill;
+          ctx.fillRect(Math.round(obs.x + 4), Math.round(obs.y + 4), obs.w - 8, 10);
+          ctx.fillRect(Math.round(obs.x), Math.round(obs.y + 6 + wingY), 8, 4);
+          ctx.fillRect(
+            Math.round(obs.x + obs.w - 8),
+            Math.round(obs.y + 6 - wingY),
+            8,
+            4
+          );
+          ctx.fillStyle = palette.droneEye;
+          ctx.fillRect(Math.round(obs.x + 8), Math.round(obs.y + 7), 4, 4);
         } else {
-          // Red "AI-slop" glitch block
           const glitchX = s.reducedMotion
             ? 0
             : Math.sin(s.elapsed * 28 + obs.x) > 0.7
@@ -689,20 +946,20 @@ export function ArcticDashGame() {
           ctx.fillStyle = palette.slopFill;
           ctx.fillRect(
             Math.round(obs.x + glitchX),
-            Math.round(GROUND_Y - obs.h),
+            Math.round(obs.y),
             obs.w,
             obs.h
           );
           ctx.fillStyle = palette.slopAccent;
           ctx.fillRect(
             Math.round(obs.x + 4),
-            Math.round(GROUND_Y - obs.h + 5),
+            Math.round(obs.y + 5),
             obs.w - 8,
             3
           );
           ctx.fillRect(
             Math.round(obs.x + 6 - glitchX),
-            Math.round(GROUND_Y - obs.h + 14),
+            Math.round(obs.y + 14),
             obs.w - 12,
             3
           );
@@ -713,7 +970,7 @@ export function ArcticDashGame() {
       const inAir = s.foxY < GROUND_Y - FOX_SIZE - 1;
       const stride =
         s.status === "playing" && !s.reducedMotion
-          ? Math.floor(s.elapsed * 11) % 2
+          ? Math.floor(s.elapsed * 13) % 2
           : 0;
       drawFox(ctx, palette, FOX_X, s.foxY, inAir, stride);
 
@@ -727,9 +984,20 @@ export function ArcticDashGame() {
       }
       ctx.globalAlpha = 1;
 
-      // 9. Minimal in-canvas overlay prompt for idle / gameover
+      // 9. Level-up banner toast inside canvas
+      if (s.status === "playing" && s.levelBannerTimer > 0) {
+        const alpha = Math.min(1, s.levelBannerTimer * 1.4);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = palette.hudText;
+        ctx.font = "700 14px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(s.levelBannerText, WORLD_W / 2, 34);
+        ctx.globalAlpha = 1;
+      }
+
+      // 10. Minimal in-canvas overlay prompt for idle / gameover
       if (s.status !== "playing") {
-        ctx.fillStyle = s.isDark
+        ctx.fillStyle = effectiveDark
           ? "rgba(9, 14, 21, 0.58)"
           : "rgba(245, 248, 252, 0.72)";
         ctx.fillRect(0, 0, WORLD_W, WORLD_H);
@@ -747,8 +1015,8 @@ export function ArcticDashGame() {
         ctx.font = "500 13px monospace";
         ctx.fillText(
           s.status === "idle"
-            ? "Press SPACE / ↑ / Tap to jump · Double-jump enabled"
-            : `Score ${Math.floor(s.distance * 0.08 + s.bonusScore)} · Press R or SPACE to run again`,
+            ? "SPACE / ↑ / Tap to jump · ↓ / S fast-fall · 5 progressive levels"
+            : `Score ${Math.floor(s.distance * 0.09 + s.bonusScore)} (Lvl ${s.currentLevel}) · Press R or SPACE to run again`,
           WORLD_W / 2,
           WORLD_H / 2 + 14
         );
@@ -767,18 +1035,32 @@ export function ArcticDashGame() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [triggerJump, cutJumpVelocity, resetAndStart]);
+  }, [triggerJump, cutJumpVelocity, triggerFastFall, resetAndStart]);
 
   return (
     <div className="flex flex-col gap-5">
       {/* Compact HUD strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="flex flex-col gap-0.5 rounded-lg border border-hairline bg-elevated/75 px-4 py-3 backdrop-blur-sm">
           <span className="font-mono text-[11px] font-medium text-ink-muted uppercase">
             Score
           </span>
-          <span className="font-mono text-xl font-bold text-ink-primary tabular-nums">
-            {String(score).padStart(5, "0")}
+          <span
+            ref={scoreDisplayRef}
+            className="font-mono text-xl font-bold text-ink-primary tabular-nums"
+          >
+            00000
+          </span>
+        </div>
+        <div className="flex flex-col gap-0.5 rounded-lg border border-hairline bg-elevated/75 px-4 py-3 backdrop-blur-sm">
+          <span className="font-mono text-[11px] font-medium text-ink-muted uppercase">
+            Stage
+          </span>
+          <span
+            ref={levelDisplayRef}
+            className="font-mono text-base font-bold text-ink-primary"
+          >
+            L1 · Glacial
           </span>
         </div>
         <div className="flex flex-col gap-0.5 rounded-lg border border-hairline bg-elevated/75 px-4 py-3 backdrop-blur-sm">
@@ -797,7 +1079,7 @@ export function ArcticDashGame() {
             {crystalsCollected}
           </span>
         </div>
-        <div className="flex flex-col gap-0.5 rounded-lg border border-hairline bg-elevated/75 px-4 py-3 backdrop-blur-sm">
+        <div className="col-span-2 flex flex-col gap-0.5 rounded-lg border border-hairline bg-elevated/75 px-4 py-3 backdrop-blur-sm sm:col-span-1">
           <span className="font-mono text-[11px] font-medium text-ink-muted uppercase">
             Multiplier
           </span>
@@ -815,7 +1097,7 @@ export function ArcticDashGame() {
           height={WORLD_H}
           role="application"
           tabIndex={0}
-          aria-label="Arctic Dash game canvas starring pixel Asto. Press Space, Up Arrow, W, or tap to jump. Press R to restart."
+          aria-label="Arctic Dash 5-level game canvas starring pixel Asto. Press Space, Up Arrow, W, or tap to jump. Press Down Arrow or S to fast-fall. Press R to restart."
           onPointerDown={(e) => {
             e.preventDefault();
             triggerJump();
@@ -833,7 +1115,11 @@ export function ArcticDashGame() {
             onClick={triggerJump}
             className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 text-sm font-semibold text-accent-on hover:opacity-92 cursor-pointer"
           >
-            {status === "playing" ? "Jump" : status === "gameover" ? "Run Again" : "Start Run"}
+            {status === "playing"
+              ? "Jump"
+              : status === "gameover"
+                ? "Run Again"
+                : "Start Run"}
           </button>
           <button
             type="button"
@@ -850,14 +1136,17 @@ export function ArcticDashGame() {
               aria-hidden="true"
               className="inline-block h-2.5 w-2.5 rotate-45 bg-link"
             />
-            Crystal (+25 × combo)
+            Crystal (+25–50 × combo)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
               className="inline-block h-2.5 w-2.5 bg-red-600"
             />
-            AI-Slop Glitch (avoid)
+            AI-Slop &amp; Frost Drones
+          </span>
+          <span className="font-mono text-ink-muted">
+            5 Levels (0 → 1800+)
           </span>
         </div>
       </div>

@@ -51,9 +51,12 @@ export default function PlayPage() {
                   Press <code className="font-mono text-ink-primary">Space</code>,{" "}
                   <code className="font-mono text-ink-primary">↑</code>,{" "}
                   <code className="font-mono text-ink-primary">W</code>, or tap
-                  the arena to jump (tap again mid-air to double-jump). Press{" "}
-                  <code className="font-mono text-ink-primary">R</code> for an
-                  instant restart.
+                  to jump with instant input buffering &amp; double-jump. Press{" "}
+                  <code className="font-mono text-ink-primary">↓</code> or{" "}
+                  <code className="font-mono text-ink-primary">S</code> to
+                  fast-fall, and{" "}
+                  <code className="font-mono text-ink-primary">R</code> to
+                  restart.
                 </p>
               </div>
               <div className="flex flex-col gap-2 rounded-xl border border-hairline/90 bg-elevated/70 p-6 backdrop-blur-sm">
