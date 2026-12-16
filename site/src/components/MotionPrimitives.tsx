@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AstoMark } from "@/components/AstoMark";
 
 export interface RevealProps {
   children: React.ReactNode;
@@ -107,21 +108,21 @@ export function HairlineRule({ className = "" }: { className?: string }) {
   );
 }
 
-const ROUTE_LABELS: Record<string, string> = {
-  "/": "Home",
-  "/work": "Work",
-  "/architecture": "Architecture",
-  "/about": "About",
-  "/play": "Play",
-  "/privacy": "Privacy",
+const ROUTE_META: Record<string, { index: string; title: string; subtitle: string }> = {
+  "/": { index: "01", title: "Home", subtitle: "V.T.Thanh Assistant" },
+  "/work": { index: "02", title: "Work", subtitle: "Selected Engineering" },
+  "/architecture": { index: "03", title: "Architecture", subtitle: "System & Guardrails" },
+  "/about": { index: "04", title: "About", subtitle: "Identity & Philosophy" },
+  "/play": { index: "05", title: "Play", subtitle: "Arctic Dash Arcade" },
+  "/privacy": { index: "06", title: "Privacy", subtitle: "Zero Cookies & Legal" },
 };
+const FALLBACK_META = { index: "00", title: "Asto", subtitle: "VTTA-01" };
 
 const EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 
-function labelFor(path: string) {
-  return ROUTE_LABELS[path] ?? "Asto";
+function metaFor(path: string) {
+  return ROUTE_META[path.replace(/\/+$/, "") || "/"] ?? FALLBACK_META;
 }
-
 /**
  * Curtain-wipe route transition: a surface panel rises over the page,
  * the route swaps beneath it, then the panel lifts away while the new
@@ -140,11 +141,15 @@ export function PageTransitionShell({
   const busyRef = useRef(false);
   const animRef = useRef<Animation | null>(null);
   const timerRef = useRef<number | null>(null);
-  const [label, setLabel] = useState("");
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const contentAnimRef = useRef<Animation | null>(null);
+  const [meta, setMeta] = useState(FALLBACK_META);
 
   const reset = () => {
     animRef.current?.cancel();
     animRef.current = null;
+    contentAnimRef.current?.cancel();
+    contentAnimRef.current = null;
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = null;
     pendingRef.current = null;
@@ -164,14 +169,14 @@ export function PageTransitionShell({
     if (!window.location.hash) window.scrollTo(0, 0);
     page?.animate(
       [
-        { opacity: 0, transform: "translateY(24px) scale(0.99)" },
+        { opacity: 0, transform: "translateY(20px) scale(0.992)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },
       ],
-      { duration: 520, delay: 80, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
+      { duration: 480, delay: 60, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
     );
     const out = curtain.animate(
       [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }],
-      { duration: 460, easing: EASE, fill: "forwards" }
+      { duration: 420, easing: EASE, fill: "forwards" }
     );
     animRef.current = out;
     out.onfinish = () => reset();
@@ -203,13 +208,20 @@ export function PageTransitionShell({
       if (busyRef.current) return;
       busyRef.current = true;
       pendingRef.current = url.pathname;
-      setLabel(labelFor(url.pathname));
+      setMeta(metaFor(url.pathname));
       curtain.style.visibility = "visible";
       const cover = curtain.animate(
         [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-        { duration: 360, easing: EASE, fill: "forwards" }
+        { duration: 340, easing: EASE, fill: "forwards" }
       );
       animRef.current = cover;
+      contentAnimRef.current = contentRef.current?.animate(
+        [
+          { opacity: 0, transform: "translateY(18px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 300, delay: 60, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+      ) ?? null;
       cover.onfinish = () => router.push(url.pathname + url.search + url.hash);
       // Safety net: never leave the curtain stuck.
       timerRef.current = window.setTimeout(() => {
@@ -235,15 +247,31 @@ export function PageTransitionShell({
       <div
         ref={curtainRef}
         aria-hidden="true"
-        style={{ visibility: "hidden", clipPath: "inset(100% 0 0 0)" }}
-        className="pointer-events-none fixed inset-0 z-[70] flex items-end justify-between border-t border-hairline bg-surface p-6 sm:p-12"
+        style={{
+          visibility: "hidden",
+          clipPath: "inset(100% 0 0 0)",
+          backgroundImage:
+            "radial-gradient(ellipse 70% 55% at 50% 45%, var(--atmo-glow-primary), transparent 72%)",
+        }}
+        className="pointer-events-none fixed inset-0 z-[70] border-t border-hairline bg-canvas/85 backdrop-blur-xl"
       >
-        <span className="font-mono text-xs tracking-[0.2em] text-ink-muted uppercase">
-          Asto · VTTA-01
-        </span>
-        <span className="font-sans text-5xl font-semibold tracking-tight text-ink-primary sm:text-8xl">
-          {label}
-        </span>
+        <div className="pointer-events-none absolute inset-4 flex flex-col items-center justify-center border border-hairline/70 sm:inset-8">
+          <div ref={contentRef} className="flex flex-col items-center gap-4 text-center">
+            <AstoMark decorative className="h-9 w-9" />
+            <span className="font-mono text-[11px] tracking-[0.24em] text-ink-muted uppercase">
+              {meta.index} / {meta.title}
+            </span>
+            <span className="font-serif text-4xl font-normal tracking-tight text-ink-primary italic sm:text-6xl">
+              {meta.title}
+            </span>
+            <span className="font-sans text-xs tracking-[0.06em] text-ink-secondary sm:text-sm">
+              {meta.subtitle}
+            </span>
+          </div>
+          <span className="absolute bottom-4 font-mono text-[10px] tracking-[0.22em] text-ink-muted/80 uppercase">
+            Asto · VTTA-01
+          </span>
+        </div>
       </div>
     </>
   );
