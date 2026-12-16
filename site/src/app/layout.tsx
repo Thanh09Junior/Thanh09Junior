@@ -4,6 +4,9 @@ import {
   Newsreader,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { ArcticAtmosphere } from "@/components/ArcticAtmosphere";
+import { IntroLoader } from "@/components/IntroLoader";
+import { PageTransitionShell } from "@/components/MotionPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { THEME_INIT_SCRIPT } from "@/lib/security";
@@ -81,7 +84,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-canvas text-ink-primary">
+      <body className="relative flex min-h-full flex-col bg-canvas text-ink-primary">
+        <ArcticAtmosphere />
+        <IntroLoader />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-on"
@@ -89,7 +94,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SiteHeader />
-        <div className="flex flex-1 flex-col">{children}</div>
+        <PageTransitionShell>{children}</PageTransitionShell>
         <SiteFooter />
       </body>
     </html>

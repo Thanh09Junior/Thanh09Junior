@@ -68,18 +68,18 @@ export default function OpenGraphImage() {
                     width: "8px",
                     height: "8px",
                     borderRadius: "999px",
-                    backgroundColor: "#E5A952",
-                    marginRight: "10px",
-                  }}
-                />
-                <span
-                  style={{
-                    fontSize: "16px",
-                    fontWeight: 600,
-                    letterSpacing: "0.18em",
-                    color: "#E5A952",
-                  }}
-                >
+                  backgroundColor: "#60A5FA",
+                  marginRight: "10px",
+                }}
+              />
+              <span
+                style={{
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  letterSpacing: "0.18em",
+                  color: "#60A5FA",
+                }}
+              >
                   VTTA-01
                 </span>
               </div>
@@ -143,104 +143,31 @@ export default function OpenGraphImage() {
               backgroundColor: "#0F151E",
             }}
           >
-            <svg viewBox="0 0 120 120" width="220" height="220">
-              <g strokeLinejoin="round" strokeLinecap="round">
-                <polygon
-                  points="22,14 35,42 24,52"
-                  fill="#F1F5F9"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="22,14 44,30 35,42"
-                  fill="#9AA8B8"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="98,14 85,42 96,52"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="98,14 76,30 85,42"
-                  fill="#9AA8B8"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="60,26 60,56 40,54 44,30"
-                  fill="#F1F5F9"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="60,26 76,30 80,54 60,56"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="44,30 40,54 36,70 16,66 24,52 35,42"
-                  fill="#F1F5F9"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="76,30 85,42 96,52 104,66 84,70 80,54"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="40,54 60,56 50,84 36,70"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="80,54 84,70 70,84 60,56"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="16,66 36,70 50,84 60,106 32,86"
-                  fill="#F1F5F9"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="104,66 88,86 60,106 70,84 84,70"
-                  fill="#CBD5E1"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="60,56 70,84 60,88 50,84"
-                  fill="#F1F5F9"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="50,84 60,88 70,84 60,106"
-                  fill="#9AA8B8"
-                  stroke="#263241"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points="22,14 44,30 60,26 76,30 98,14 96,52 104,66 88,86 60,106 32,86 16,66 24,52"
-                  fill="none"
-                  stroke="#F1F5F9"
-                  strokeWidth="1"
-                />
-                <polygon points="39,61 48,61 52,66 43,66" fill="#0B0F14" />
-                <polygon points="81,61 72,61 68,66 77,66" fill="#0B0F14" />
-                <circle cx="45.5" cy="63.5" r="1.6" fill="#E5A952" />
-                <circle cx="74.5" cy="63.5" r="1.6" fill="#E5A952" />
-                <polygon points="53,85 60,83 67,85 60,94" fill="#0B0F14" />
-              </g>
+            <svg viewBox="0 0 64 64" width="210" height="210" fill="none">
+              <path
+                d="M12 10L24 22H40L52 10L55 32L32 54L9 32L12 10Z"
+                fill="#F1F5F9"
+                stroke="#E2E8F0"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              <path d="M12 10L20 26L9 32L12 10Z" fill="#CBD5E1" opacity="0.9" />
+              <path
+                d="M52 10L44 26L55 32L52 10Z"
+                fill="#CBD5E1"
+                opacity="0.9"
+              />
+              <path
+                d="M24 22L32 42L40 22"
+                stroke="#090E15"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity="0.35"
+              />
+              <circle cx="24.5" cy="31.5" r="2.6" fill="#60A5FA" />
+              <circle cx="39.5" cy="31.5" r="2.6" fill="#60A5FA" />
+              <path d="M32 45L28.5 41.5H35.5L32 45Z" fill="#090E15" />
             </svg>
           </div>
         </div>

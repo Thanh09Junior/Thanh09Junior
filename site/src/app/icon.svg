@@ -1,40 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="32" height="32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .fl { fill: #ffffff; stroke: #d4dde7; stroke-width: 1; }
-    .fm { fill: #ebf0f6; stroke: #d4dde7; stroke-width: 1; }
-    .fs { fill: #cbd5e1; stroke: #d4dde7; stroke-width: 1; }
-    .fp { fill: none; stroke: #7a8a9e; stroke-width: 1.1; }
-    .fi { fill: #14191f; }
-    .fr { fill: #8f4f0a; }
+    .fox-fill { fill: #ffffff; }
+    .fox-mid { fill: #e6eef7; }
+    .fox-stroke { stroke: #334155; }
+    .fox-iris { fill: #1d63d6; }
+    .fox-ink { fill: #121820; }
     @media (prefers-color-scheme: dark) {
-      .fl { fill: #f1f5f9; stroke: #263241; stroke-width: 0.9; }
-      .fm { fill: #cbd5e1; stroke: #263241; stroke-width: 0.9; }
-      .fs { fill: #9aa8b8; stroke: #263241; stroke-width: 0.9; }
-      .fp { stroke: #f1f5f9; stroke-width: 1; }
-      .fi { fill: #0b0f14; }
-      .fr { fill: #e5a952; }
+      .fox-fill { fill: #f1f5f9; }
+      .fox-mid { fill: #cbd5e1; }
+      .fox-stroke { stroke: #e2e8f0; }
+      .fox-iris { fill: #60a5fa; }
+      .fox-ink { fill: #090e15; }
     }
   </style>
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <polygon class="fl" points="22,14 35,42 24,52" />
-    <polygon class="fs" points="22,14 44,30 35,42" />
-    <polygon class="fm" points="98,14 85,42 96,52" />
-    <polygon class="fs" points="98,14 76,30 85,42" />
-    <polygon class="fl" points="60,26 60,56 40,54 44,30" />
-    <polygon class="fm" points="60,26 76,30 80,54 60,56" />
-    <polygon class="fl" points="44,30 40,54 36,70 16,66 24,52 35,42" />
-    <polygon class="fm" points="76,30 85,42 96,52 104,66 84,70 80,54" />
-    <polygon class="fm" points="40,54 60,56 50,84 36,70" />
-    <polygon class="fm" points="80,54 84,70 70,84 60,56" />
-    <polygon class="fl" points="16,66 36,70 50,84 60,106 32,86" />
-    <polygon class="fm" points="104,66 88,86 60,106 70,84 84,70" />
-    <polygon class="fl" points="60,56 70,84 60,88 50,84" />
-    <polygon class="fs" points="50,84 60,88 70,84 60,106" />
-    <polygon class="fp" points="22,14 44,30 60,26 76,30 98,14 96,52 104,66 88,86 60,106 32,86 16,66 24,52" />
-    <polygon class="fi" points="39,61 48,61 52,66 43,66" />
-    <polygon class="fi" points="81,61 72,61 68,66 77,66" />
-    <circle class="fr" cx="45.5" cy="63.5" r="1.5" />
-    <circle class="fr" cx="74.5" cy="63.5" r="1.5" />
-    <polygon class="fi" points="53,85 60,83 67,85 60,94" />
-  </g>
+  <path class="fox-fill fox-stroke" d="M12 10L24 22H40L52 10L55 32L32 54L9 32L12 10Z" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="fox-mid" d="M12 10L20 26L9 32L12 10Z" opacity="0.9"/>
+  <path class="fox-mid" d="M52 10L44 26L55 32L52 10Z" opacity="0.9"/>
+  <circle class="fox-iris" cx="24.5" cy="31.5" r="2.8"/>
+  <circle class="fox-iris" cx="39.5" cy="31.5" r="2.8"/>
+  <path class="fox-ink" d="M32 45L28.5 41.5H35.5L32 45Z"/>
 </svg>

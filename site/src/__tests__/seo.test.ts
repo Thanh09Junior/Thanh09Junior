@@ -11,13 +11,16 @@ describe("SEO routes & structured data", () => {
     expect(result.rules).toEqual({ userAgent: "*", allow: "/" });
   });
 
-  it("generates deterministic sitemap entries for / and /privacy", () => {
+  it("generates deterministic sitemap entries for all 5 routes", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
     expect(urls).toContain(`${SITE_URL}/`);
+    expect(urls).toContain(`${SITE_URL}/work`);
+    expect(urls).toContain(`${SITE_URL}/architecture`);
+    expect(urls).toContain(`${SITE_URL}/about`);
     expect(urls).toContain(`${SITE_URL}/privacy`);
-    expect(entries).toHaveLength(2);
+    expect(entries).toHaveLength(5);
     for (const entry of entries) {
       expect(entry.lastModified).toBeInstanceOf(Date);
     }

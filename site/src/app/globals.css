@@ -1,78 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  /* Arctic Snow — Light Mode (WCAG 2.1 AA/AAA verified in docs/design/03-design-system.md) */
-  --bg-canvas: #f6f8fb;
-  --bg-surface: #ebf0f6;
+  /* Arctic Snow — Light Mode (WCAG 2.1 AA/AAA verified) */
+  --bg-canvas: #f5f8fc;
+  --bg-surface: #eaf0f7;
   --bg-elevated: #ffffff;
-  --ink-primary: #14191f;
-  --ink-secondary: #43505e;
+  --ink-primary: #121820;
+  --ink-secondary: #3f4d5d;
   --ink-muted: #52606f;
-  --accent-primary: #8f4f0a;
+  --accent-primary: #1a4d8f;
   --accent-on-primary: #ffffff;
-  --accent-link: #1d4f8a;
-  --border-hairline: #d4dde7;
-  --border-strong: #7a8a9e;
+  --accent-link: #1a4d8f;
+  --border-hairline: #d3dde8;
+  --border-strong: #748599;
 
-  /* White-Fox Geometric SVG Facet Tokens (Light — Arctic Snow) */
+  /* White-Fox Brand & Blue-Iris Tokens (Light — Arctic Snow) */
   --fox-facet-light: #ffffff;
-  --fox-facet-mid: #ebf0f6;
-  --fox-facet-shadow: #cbd5e1;
-  --fox-stroke: #d4dde7;
-  --fox-perimeter: #7a8a9e;
-  --fox-ink: #14191f;
-  --fox-iris: #8f4f0a;
+  --fox-facet-mid: #e6eef7;
+  --fox-facet-shadow: #9fb2c7;
+  --fox-stroke: #c7d5e5;
+  --fox-perimeter: #334155;
+  --fox-ink: #121820;
+  --fox-iris: #1d63d6;
+
+  /* Atmospheric directional light tokens */
+  --atmo-glow-primary: rgba(37, 99, 235, 0.09);
+  --atmo-glow-secondary: rgba(147, 197, 253, 0.16);
+  --atmo-veil-start: rgba(245, 248, 252, 0.86);
+  --atmo-veil-mid: rgba(245, 248, 252, 0.56);
+  --atmo-veil-end: rgba(245, 248, 252, 0.24);
+
+  /* Custom motion curves (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-canvas: #0b0f14;
-    --bg-surface: #121821;
-    --bg-elevated: #18202c;
+    --bg-canvas: #090e15;
+    --bg-surface: #111823;
+    --bg-elevated: #161f2d;
     --ink-primary: #f1f5f9;
-    --ink-secondary: #9aa8b8;
-    --ink-muted: #8393a5;
-    --accent-primary: #e5a952;
-    --accent-on-primary: #0b0f14;
-    --accent-link: #7ab8f5;
-    --border-hairline: #1e2836;
-    --border-strong: #54667b;
+    --ink-secondary: #9fb0c4;
+    --ink-muted: #8496ab;
+    --accent-primary: #60a5fa;
+    --accent-on-primary: #090e15;
+    --accent-link: #7dc0ff;
+    --border-hairline: #1d2838;
+    --border-strong: #51647a;
 
-    /* White-Fox Geometric SVG Facet Tokens (Dark — Polar Night) */
+    /* White-Fox Brand & Blue-Iris Tokens (Dark — Polar Night) */
     --fox-facet-light: #f1f5f9;
     --fox-facet-mid: #cbd5e1;
-    --fox-facet-shadow: #9aa8b8;
-    --fox-stroke: #263241;
-    --fox-perimeter: #f1f5f9;
-    --fox-ink: #0b0f14;
-    --fox-iris: #e5a952;
+    --fox-facet-shadow: #8ea0b5;
+    --fox-stroke: #263345;
+    --fox-perimeter: #e2e8f0;
+    --fox-ink: #090e15;
+    --fox-iris: #60a5fa;
+
+    --atmo-glow-primary: rgba(56, 189, 248, 0.12);
+    --atmo-glow-secondary: rgba(37, 99, 235, 0.1);
+    --atmo-veil-start: rgba(9, 14, 21, 0.82);
+    --atmo-veil-mid: rgba(9, 14, 21, 0.52);
+    --atmo-veil-end: rgba(9, 14, 21, 0.22);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  /* Polar Night — Dark Mode */
-  --bg-canvas: #0b0f14;
-  --bg-surface: #121821;
-  --bg-elevated: #18202c;
+  --bg-canvas: #090e15;
+  --bg-surface: #111823;
+  --bg-elevated: #161f2d;
   --ink-primary: #f1f5f9;
-  --ink-secondary: #9aa8b8;
-  --ink-muted: #8393a5;
-  --accent-primary: #e5a952;
-  --accent-on-primary: #0b0f14;
-  --accent-link: #7ab8f5;
-  --border-hairline: #1e2836;
-  --border-strong: #54667b;
+  --ink-secondary: #9fb0c4;
+  --ink-muted: #8496ab;
+  --accent-primary: #60a5fa;
+  --accent-on-primary: #090e15;
+  --accent-link: #7dc0ff;
+  --border-hairline: #1d2838;
+  --border-strong: #51647a;
 
-  /* White-Fox Geometric SVG Facet Tokens (Dark — Polar Night) */
   --fox-facet-light: #f1f5f9;
   --fox-facet-mid: #cbd5e1;
-  --fox-facet-shadow: #9aa8b8;
-  --fox-stroke: #263241;
-  --fox-perimeter: #f1f5f9;
-  --fox-ink: #0b0f14;
-  --fox-iris: #e5a952;
+  --fox-facet-shadow: #8ea0b5;
+  --fox-stroke: #263345;
+  --fox-perimeter: #e2e8f0;
+  --fox-ink: #090e15;
+  --fox-iris: #60a5fa;
+
+  --atmo-glow-primary: rgba(56, 189, 248, 0.12);
+  --atmo-glow-secondary: rgba(37, 99, 235, 0.1);
+  --atmo-veil-start: rgba(9, 14, 21, 0.82);
+  --atmo-veil-mid: rgba(9, 14, 21, 0.52);
+  --atmo-veil-end: rgba(9, 14, 21, 0.22);
   color-scheme: dark;
 }
 
@@ -111,10 +132,66 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Single orchestrated hero entrance: transform-only (no opacity: 0 contrast dip) */
+/* Atmospheric directional light falloff (immediate still backdrop + WebGL layer) */
+.arctic-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(
+      62% 54% at 82% 14%,
+      var(--atmo-glow-primary) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      48% 44% at 14% 82%,
+      var(--atmo-glow-secondary) 0%,
+      transparent 70%
+    );
+}
+
+/* Translucent gradient veil keeping foreground text contrast >= 4.5:1 */
+.arctic-readability-veil {
+  background: linear-gradient(
+    90deg,
+    var(--atmo-veil-start) 0%,
+    var(--atmo-veil-mid) 36%,
+    var(--atmo-veil-end) 76%
+  );
+}
+
+/* Tactile press feedback (emil-design-eng) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Route transition entrance */
+@keyframes lumi-page-enter {
+  from {
+    opacity: 0.88;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: lumi-page-enter 260ms var(--ease-out) both;
+}
+
+/* Orchestrated hero stagger */
 @keyframes lumi-rise {
   from {
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     transform: translateY(0);
@@ -122,11 +199,42 @@ button:focus-visible {
 }
 
 .hero-rise {
-  animation: lumi-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: lumi-rise 320ms var(--ease-out) both;
 }
 
 .hero-rise-delay {
-  animation: lumi-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  animation: lumi-rise 340ms var(--ease-out) 75ms both;
+}
+
+/* Blue-eyed Pixel Fox living animations (GPU-composited) */
+@keyframes fox-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95%, 97% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes fox-tail {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.fox-eyes-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fox-blink 5.4s ease-in-out infinite;
+}
+
+.fox-tail-wag {
+  transform-box: fill-box;
+  transform-origin: 12px 15px;
+  animation: fox-tail 3.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

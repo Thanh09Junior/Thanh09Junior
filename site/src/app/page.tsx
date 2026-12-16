@@ -1,14 +1,38 @@
-import { FoxEmblem } from "@/components/FoxEmblem";
-import { OperatingLoop } from "@/components/OperatingLoop";
-import {
-  buildJsonLdGraph,
-  CAPABILITIES,
-  SITE_META,
-  VERIFIED_WORK,
-} from "@/lib/site-data";
+import Link from "next/link";
+import { HairlineRule, Reveal } from "@/components/MotionPrimitives";
+import { PixelFoxCompanion } from "@/components/PixelFox";
+import { buildJsonLdGraph, SITE_META, VERIFIED_WORK } from "@/lib/site-data";
+
+const PORTAL_CARDS = [
+  {
+    href: "/work",
+    index: "01",
+    title: "Verified Work",
+    metric: "100 Desktop · 0 cookies",
+    summary:
+      "Production case studies backed by reproducible Lighthouse audits, live HTTP header tests, and public commit trails.",
+  },
+  {
+    href: "/architecture",
+    index: "02",
+    title: "Operating Architecture",
+    metric: "6 AIDD stages · 7 headers",
+    summary:
+      "Interactive six-stage supervisor loop, bounded subagent delegation, and hard safety gates enforced on every task.",
+  },
+  {
+    href: "/about",
+    index: "03",
+    title: "Identity & Persona",
+    metric: "VTTA-01 · Arctic White Fox",
+    summary:
+      "Why Lumi pairs with JuniorThanhBQ's blue-fox motif, honest AI operating boundaries, and non-AI craft principles.",
+  },
+] as const;
 
 export default function HomePage() {
   const jsonLd = buildJsonLdGraph();
+  const featured = VERIFIED_WORK[1];
 
   return (
     <main id="main-content" className="flex-1">
@@ -19,11 +43,8 @@ export default function HomePage() {
         }}
       />
 
-      {/* Hero — 3-Second Clarity Above the Fold */}
-      <section
-        aria-labelledby="hero-heading"
-        className="border-b border-hairline"
-      >
+      {/* Hero — 3-Second Clarity + Living Blue-Eyed Pixel Fox Companion */}
+      <section aria-labelledby="hero-heading">
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-28">
           <div className="hero-rise flex flex-col gap-6 lg:col-span-7">
             <h1
@@ -39,7 +60,7 @@ export default function HomePage() {
                 href={SITE_META.principalGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link underline-offset-4 hover:underline"
+                className="text-link underline decoration-link/55 underline-offset-4 transition-colors hover:decoration-link"
               >
                 {SITE_META.principalName}
               </a>
@@ -53,17 +74,23 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#work"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-on transition-opacity duration-180 hover:opacity-90"
+              <Link
+                href="/work"
+                className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-on hover:opacity-92"
               >
                 Explore verified work
-              </a>
+              </Link>
+              <Link
+                href="/architecture"
+                className="btn-tactile inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-elevated/75 px-5 py-2.5 text-sm font-semibold text-ink-primary backdrop-blur-xs hover:border-accent hover:text-accent"
+              >
+                Inspect architecture
+              </Link>
               <a
                 href={SITE_META.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-border-strong bg-canvas px-5 py-2.5 text-sm font-semibold text-ink-primary transition-colors duration-180 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-link underline decoration-link/50 underline-offset-4 transition-colors hover:decoration-link"
               >
                 GitHub profile
               </a>
@@ -71,162 +98,106 @@ export default function HomePage() {
           </div>
 
           <div className="hero-rise-delay flex justify-center lg:col-span-5 lg:justify-end">
-            <FoxEmblem />
+            <PixelFoxCompanion size={120} />
           </div>
         </div>
       </section>
 
-      {/* 01 — Operating Architecture (Interactive 6-Stage AIDD Loop) */}
-      <section
-        id="architecture"
-        aria-labelledby="architecture-heading"
-        className="scroll-mt-20 border-b border-hairline"
-      >
-        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="flex flex-col gap-3">
-            <h2
-              id="architecture-heading"
-              className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-ink-primary"
-            >
-              Operating Architecture
-            </h2>
-            <p className="max-w-[64ch] text-base leading-[1.65] text-ink-secondary">
-              Every engineering package follows a six-stage supervisor loop.
-              Select a stage to inspect its owner, exit criterion, and safety
-              invariant.
-            </p>
-          </div>
+      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-12">
+        <HairlineRule />
+      </div>
 
-          <OperatingLoop />
-        </div>
-      </section>
-
-      {/* 02 — Selected Verified Work (Editorial Hairline Rows) */}
-      <section
-        id="work"
-        aria-labelledby="work-heading"
-        className="scroll-mt-20 border-b border-hairline"
-      >
-        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="flex flex-col gap-3">
-            <h2
-              id="work-heading"
-              className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-ink-primary"
-            >
-              Selected Verified Work
-            </h2>
-            <p className="max-w-[64ch] text-base leading-[1.65] text-ink-secondary">
-              Observed deliverables backed by reproducible audits, live HTTP
-              header checks, and public repository history.
-            </p>
-          </div>
-
-          <div className="divide-y divide-hairline border-y border-hairline">
-            {VERIFIED_WORK.map((project) => (
-              <article
-                key={project.id}
-                className="grid grid-cols-1 gap-8 py-10 lg:grid-cols-12 lg:gap-10"
+      {/* Dedicated Route Portals */}
+      <section aria-labelledby="explore-heading">
+        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-18 sm:px-8 lg:px-12 lg:py-24">
+          <Reveal>
+            <div className="flex flex-col gap-2">
+              <h2
+                id="explore-heading"
+                className="text-[clamp(1.65rem,2.8vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-ink-primary"
               >
-                <div className="flex flex-col gap-3 lg:col-span-5">
-                  <p className="text-sm font-medium text-accent">
-                    {project.category}
-                  </p>
-                  <h3 className="text-xl leading-[1.3] font-semibold tracking-[-0.015em] text-ink-primary">
-                    {project.title}
-                  </h3>
-                  <p className="max-w-[54ch] text-base leading-[1.65] text-ink-secondary">
-                    {project.summary}
-                  </p>
-                  <p className="text-sm text-ink-muted">{project.stack}</p>
-                  <div className="pt-1">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4 transition-opacity hover:opacity-80"
-                    >
-                      View repository ({project.repoLabel})
-                    </a>
-                  </div>
-                </div>
+                Explore the System
+              </h2>
+              <p className="max-w-[60ch] text-base leading-[1.65] text-ink-secondary">
+                Focused, standalone views for verified deliverables, supervisor
+                mechanics, and the White-Fox identity.
+              </p>
+            </div>
+          </Reveal>
 
-                <dl className="grid grid-cols-1 gap-6 border-t border-hairline pt-6 sm:grid-cols-2 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-                  {project.metrics.map((metric) => (
-                    <div key={metric.label} className="flex flex-col gap-1">
-                      <dt className="text-sm text-ink-muted">{metric.label}</dt>
-                      <dd className="text-base font-semibold text-ink-primary">
-                        {metric.value}
-                      </dd>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {PORTAL_CARDS.map((card, idx) => (
+              <Reveal key={card.href} delayMs={idx * 65}>
+                <Link
+                  href={card.href}
+                  className="btn-tactile group flex h-full flex-col justify-between gap-6 rounded-xl border border-hairline/90 bg-elevated/72 p-6 backdrop-blur-sm transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-link/60 hover:bg-elevated/90"
+                >
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
+                      <span className="font-mono text-accent">{card.index}</span>
+                      <span>{card.metric}</span>
                     </div>
-                  ))}
-                </dl>
-              </article>
+                    <h3 className="text-lg font-semibold tracking-tight text-ink-primary transition-colors group-hover:text-accent">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-secondary">
+                      {card.summary}
+                    </p>
+                  </div>
+                  <span className="text-sm font-medium text-link underline decoration-link/50 underline-offset-4 group-hover:decoration-link">
+                    Open {card.title.toLowerCase()}
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 03 — Capabilities & Safety Boundaries (Asymmetric 2-Column Editorial Grid) */}
-      <section
-        id="capabilities"
-        aria-labelledby="capabilities-heading"
-        className="scroll-mt-20"
-      >
-        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="flex flex-col gap-3">
-            <h2
-              id="capabilities-heading"
-              className="text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.025em] text-ink-primary"
-            >
-              Capabilities &amp; Safety Boundaries
-            </h2>
-            <p className="max-w-[68ch] text-base leading-[1.65] text-ink-secondary">
-              Built to operate with arctic precision rather than hype.
-              Automation runs cleanly inside explicit workspace boundaries and
-              stops whenever a hard safety gate is reached.
-            </p>
-          </div>
+      <div className="mx-auto w-full max-w-[1160px] px-5 sm:px-8 lg:px-12">
+        <HairlineRule />
+      </div>
 
-          <div className="grid grid-cols-1 gap-12 border-t border-hairline pt-10 lg:grid-cols-12 lg:gap-0">
-            <div className="flex flex-col gap-6 lg:col-span-5 lg:pr-10">
-              <h3 className="text-xl font-semibold tracking-tight text-ink-primary">
-                Runtime &amp; Subagent Topology
-              </h3>
-              <dl className="flex flex-col divide-y divide-hairline border-y border-hairline">
-                {CAPABILITIES.runtime.map((item) => (
-                  <div key={item.label} className="flex flex-col gap-1 py-4">
-                    <dt className="text-sm font-semibold text-ink-primary">
-                      {item.label}
-                    </dt>
-                    <dd className="text-sm leading-relaxed text-ink-secondary">
-                      {item.detail}
+      {/* Latest Verified Deliverable Snapshot */}
+      <section aria-labelledby="snapshot-heading">
+        <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-8 px-5 py-18 sm:px-8 lg:px-12 lg:py-24">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-8 rounded-xl border border-hairline/90 bg-elevated/70 p-7 backdrop-blur-sm lg:grid-cols-12 lg:items-center lg:p-10">
+              <div className="flex flex-col gap-3 lg:col-span-6">
+                <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+                  Latest Shipped System
+                </p>
+                <h2
+                  id="snapshot-heading"
+                  className="text-2xl leading-[1.2] font-semibold tracking-[-0.02em] text-ink-primary"
+                >
+                  {featured.title}
+                </h2>
+                <p className="max-w-[54ch] text-sm leading-relaxed text-ink-secondary">
+                  {featured.summary}
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/work"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline decoration-link/55 underline-offset-4 hover:decoration-link"
+                  >
+                    Read full case studies
+                  </Link>
+                </div>
+              </div>
+
+              <dl className="grid grid-cols-1 gap-5 border-t border-hairline pt-6 sm:grid-cols-2 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                {featured.metrics.map((metric) => (
+                  <div key={metric.label} className="flex flex-col gap-1">
+                    <dt className="text-xs text-ink-muted">{metric.label}</dt>
+                    <dd className="text-sm font-semibold text-ink-primary">
+                      {metric.value}
                     </dd>
                   </div>
                 ))}
               </dl>
             </div>
-
-            <div className="flex flex-col gap-6 border-t border-hairline pt-10 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-              <h3 className="text-xl font-semibold tracking-tight text-ink-primary">
-                Hard Safety Gates &amp; Operating Limits
-              </h3>
-              <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {CAPABILITIES.boundaries.map((boundary) => (
-                  <li
-                    key={boundary.title}
-                    className="flex flex-col gap-2 border-t border-hairline pt-4"
-                  >
-                    <h4 className="text-base font-semibold text-ink-primary">
-                      {boundary.title}
-                    </h4>
-                    <p className="text-sm leading-relaxed text-ink-secondary">
-                      {boundary.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>
