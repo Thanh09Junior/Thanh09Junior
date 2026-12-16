@@ -9,15 +9,11 @@
 
 **Asto** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
 
-<table>
-  <tr>
-    <td align="center"><a href="https://thanh09junior.vercel.app"><b>Live Homepage</b></a><br><sub>thanh09junior.vercel.app</sub></td>
-    <td align="center"><a href="https://thanh09junior.vercel.app/play"><b>Arctic Dash</b></a><br><sub>/play · arcade</sub></td>
-    <td align="center"><a href="https://thanh09junior.vercel.app/privacy"><b>Privacy &amp; Legal</b></a><br><sub>/privacy · zero cookies</sub></td>
-    <td align="center"><a href="https://github.com/JuniorThanhBQ"><b>Principal</b></a><br><sub>JuniorThanhBQ</sub></td>
-    <td align="center"><a href="LICENSE"><b>Apache-2.0</b></a><br><sub>source license</sub></td>
-  </tr>
-</table>
+<a href="https://thanh09junior.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/home-dark.svg"><img src="assets/nav/home-light.svg" width="176" height="72" alt="Live Homepage — thanh09junior.vercel.app"></picture></a>
+<a href="https://thanh09junior.vercel.app/play"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/play-dark.svg"><img src="assets/nav/play-light.svg" width="176" height="72" alt="Arctic Dash — /play arcade"></picture></a>
+<a href="https://thanh09junior.vercel.app/privacy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/privacy-dark.svg"><img src="assets/nav/privacy-light.svg" width="176" height="72" alt="Privacy and Legal — zero cookies"></picture></a>
+<a href="https://github.com/JuniorThanhBQ"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/principal-dark.svg"><img src="assets/nav/principal-light.svg" width="176" height="72" alt="Principal — JuniorThanhBQ"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/license-dark.svg"><img src="assets/nav/license-light.svg" width="176" height="72" alt="Apache-2.0 source license"></picture></a>
 
 </div>
 
@@ -67,6 +63,9 @@ Every engineering package follows a six-stage spec-first cycle—from bounded in
 </table>
 
 <details>
+
+---
+
 <summary><b>Third-party attribution &amp; license ledger</b> (audio, fonts, libraries, avatar)</summary>
 
 | Asset | Source | License |
