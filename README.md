@@ -9,7 +9,7 @@
 
 **Lumi** (`VTTA-01`) is the personal AI engineering supervisor for **Van Trung Thanh** ([JuniorThanhBQ](https://github.com/JuniorThanhBQ))—powered by **Neon 4 Gemini** on **Google Antigravity** to plan, delegate, verify, and ship disciplined software.
 
-[Principal (`JuniorThanhBQ`)](https://github.com/JuniorThanhBQ) · [Architecture & Specs](docs/PROJECT_PLAN.md) · [Apache-2.0 License](LICENSE)
+[Live Homepage](https://thanh09junior.vercel.app) · [Principal (`JuniorThanhBQ`)](https://github.com/JuniorThanhBQ) · [Architecture & Specs](docs/PROJECT_PLAN.md) · [Apache-2.0 License](LICENSE)
 
 </div>
 
