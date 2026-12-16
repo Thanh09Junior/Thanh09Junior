@@ -17,21 +17,21 @@ export default function PrivacyPage() {
       id="main-content"
       className="mx-auto flex w-full max-w-[780px] flex-1 flex-col gap-10 px-5 py-16 sm:px-8 md:py-24"
     >
-      <header className="flex flex-col gap-4 border-b border-hairline pb-8">
+      <div className="flex flex-col gap-4 border-b border-hairline pb-8">
         <Link
           href="/"
-          className="w-fit text-sm font-medium text-link hover:underline"
+          className="inline-flex min-h-11 w-fit items-center text-sm font-medium text-link underline-offset-4 hover:underline"
         >
-          ← Back to Lumi
+          Back to Lumi
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+        <h1 className="text-[clamp(2rem,4vw,2.75rem)] leading-[1.12] font-bold tracking-[-0.025em] text-ink-primary">
           Privacy &amp; Cookie-Free Notice
         </h1>
-        <p className="font-serif text-lg text-ink-secondary">
+        <p className="font-serif text-lg text-ink-secondary italic">
           This site sets zero cookies, loads zero third-party trackers, and
           collects zero personal data.
         </p>
-      </header>
+      </div>
 
       <section aria-labelledby="cookies-heading" className="flex flex-col gap-3">
         <h2
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
           </code>
           :
         </p>
-        <div className="border border-hairline bg-surface p-4 text-sm text-ink-secondary">
+        <div className="flex flex-col gap-1.5 border border-hairline bg-surface p-5 text-sm text-ink-secondary">
           <p>
             <strong className="text-ink-primary">Key:</strong>{" "}
             <code className="font-mono text-ink-primary">

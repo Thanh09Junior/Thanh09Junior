@@ -125,4 +125,16 @@ describe("live next start HTTP security headers & cookie-free compliance", () =>
     expect(html).toContain("Strictly Zero Cookies");
     expect(html).not.toContain("document.cookie");
   });
+
+  it("renders homepage SEO metadata, JSON-LD, and safe external links on /", async () => {
+    const response = await fetch(`${baseUrl}/`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("Lumi — V.T.Thanh Assistant");
+    expect(html).toContain('type="application/ld+json"');
+    expect(html).toContain('rel="canonical"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).not.toContain("document.cookie");
+  });
 });

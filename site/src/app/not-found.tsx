@@ -1,23 +1,26 @@
 import Link from "next/link";
+import { PixelFox } from "@/components/PixelFox";
 
 export default function NotFound() {
   return (
     <main
       id="main-content"
-      className="mx-auto flex min-h-screen w-full max-w-[640px] flex-col items-start justify-center gap-6 px-5 py-20 sm:px-8"
+      className="mx-auto flex w-full max-w-[680px] flex-1 flex-col items-start justify-center gap-6 px-5 py-24 sm:px-8"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-accent">
-        404 · Not Found
-      </p>
-      <h1 className="text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+      <div className="flex items-center gap-3">
+        <PixelFox decorative width={40} height={40} />
+        <span className="font-mono text-sm font-medium text-accent">404</span>
+      </div>
+      <h1 className="text-[clamp(2rem,4vw,3rem)] leading-[1.1] font-bold tracking-[-0.025em] text-ink-primary">
         No track at this path.
       </h1>
-      <p className="text-base text-ink-secondary">
-        The requested route does not exist on this site.
+      <p className="max-w-[52ch] text-base leading-relaxed text-ink-secondary">
+        The requested route does not exist on this site. Return to the main page
+        to inspect Lumi&apos;s operating architecture and verified work.
       </p>
       <Link
         href="/"
-        className="rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-on transition-opacity hover:opacity-90"
+        className="inline-flex min-h-11 items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-on transition-opacity duration-180 hover:opacity-90"
       >
         Return to Lumi
       </Link>

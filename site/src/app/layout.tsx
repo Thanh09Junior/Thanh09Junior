@@ -4,7 +4,10 @@ import {
   Newsreader,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { THEME_INIT_SCRIPT } from "@/lib/security";
+import { SITE_META, SITE_URL } from "@/lib/site-data";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,19 +32,34 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://thanh09junior.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lumi — V.T.Thanh Assistant | Personal AI Engineering Supervisor",
-    template: "%s | Lumi — V.T.Thanh Assistant",
+    default: SITE_META.fullTitle,
+    template: `%s | ${SITE_META.designation}`,
   },
-  description:
-    "Lumi (VTTA-01) is the personal AI engineering supervisor for Van Trung Thanh (JuniorThanhBQ), powered by Neon 4 Gemini on Google Antigravity.",
+  description: SITE_META.description,
+  authors: [{ name: SITE_META.principalName, url: SITE_META.principalSiteUrl }],
+  creator: SITE_META.principalName,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: SITE_META.designation,
+    title: SITE_META.fullTitle,
+    description: SITE_META.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_META.fullTitle,
+    description: SITE_META.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -62,14 +80,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-canvas text-ink-primary">
+      <body className="flex min-h-full flex-col bg-canvas text-ink-primary">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-on"
         >
           Skip to main content
         </a>
-        {children}
+        <SiteHeader />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );
